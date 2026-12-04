@@ -1,5 +1,12 @@
 # CHANGELOG - coach-core
 
+## 9.3.0 - 2026-12-04
+### Added
+* Updated to PageXray 5.1.0 and third-party-web 0.30.0 [#182](https://github.com/sitespeedio/coach-core/pull/182). With the new PageXray, the first and third party advice is more correct: on Wikipedia every request was first party, and in a HAR with pages on different sites every request on the other sites was third party. PageXray also no longer gives negative header sizes for Chrome and counts the cache time from `Expires` from the `Date` header of the response.
+
+### Fixed
+* The test web server now listens on 127.0.0.1, because Firefox does not accept 0.0.0.0, and the DOM tests check more of the result, thank you [Marcus Müller](https://github.com/M-arcus) for PR [#181](https://github.com/sitespeedio/coach-core/pull/181).
+
 ## 9.2.1 - 2026-05-18
 ### Fixed
 * 9.2.0 generated JS was broken, fixed in [#177](https://github.com/sitespeedio/coach-core/pull/177).
