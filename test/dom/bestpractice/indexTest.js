@@ -159,3 +159,15 @@ for (const browser of BROWSERS) {
     }
   );
 }
+
+// Firefox does not support the Layout Instability API
+test.serial(
+  'Best practice / browser: firefox / A browser without layout shift support gets no penalty',
+  async (t) => {
+    t.timeout(60_000);
+    const result = await runners
+      .get('firefox')
+      .run('cumulativeLayoutShift.js', 'pageTitle.html');
+    t.is(result.score, 100);
+  }
+);
