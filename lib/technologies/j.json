@@ -149,6 +149,20 @@
     ],
     "website": "https://www.jameda.de"
   },
+  "Jamf": {
+    "cats": [
+      16
+    ],
+    "description": "Jamf is an Apple device management (MDM) and endpoint security platform.",
+    "dns": {
+      "TXT": [
+        "jamf-site-verification="
+      ]
+    },
+    "icon": "Jamf.svg",
+    "saas": true,
+    "website": "https://www.jamf.com"
+  },
   "JamFeed": {
     "cats": [
       1
@@ -466,6 +480,20 @@
     "saas": true,
     "website": "https://www.jetboost.io"
   },
+  "JetBrains": {
+    "cats": [
+      47
+    ],
+    "description": "JetBrains develops IDEs and developer tools including IntelliJ IDEA and TeamCity.",
+    "dns": {
+      "TXT": [
+        "jetbrains-domain-verification="
+      ]
+    },
+    "icon": "JetBrains.png",
+    "saas": true,
+    "website": "https://www.jetbrains.com"
+  },
   "JetEngine": {
     "cats": [
       87
@@ -768,6 +796,23 @@
       "jobboardfire\\.twic\\.pics"
     ],
     "website": "https://www.jobboardfire.com"
+  },
+  "Job Boardly": {
+    "cats": [
+      101
+    ],
+    "cookies": {
+      "_job_boardly_session": ""
+    },
+    "description": "Job Boardly is a SaaS platform for creating and running hosted job boards without code.",
+    "icon": "Job Boardly.png",
+    "scriptSrc": [
+      "assets\\.jobboardly\\.com/"
+    ],
+    "website": "https://www.jobboardly.com",
+    "xhr": [
+      "(?:assets|cdn)\\.jobboardly\\.com"
+    ]
   },
   "JobAdder": {
     "cats": [
@@ -1253,7 +1298,7 @@
     "cats": [
       59
     ],
-    "cpe": "cpe:2.3:a:jquery:jquery_ui:*:*:*:*:*:*:*:*",
+    "cpe": "cpe:2.3:a:jqueryui:jquery_ui:*:*:*:*:*:*:*:*",
     "description": "jQuery UI is a collection of GUI widgets, animated visual effects, and themes implemented with jQuery, Cascading Style Sheets, and HTML.",
     "icon": "jQuery UI.svg",
     "implies": [

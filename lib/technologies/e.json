@@ -292,7 +292,7 @@
     "saas": true,
     "website": "https://www.easy-orders.net",
     "xhr": [
-      "api\\.easy-orders\\.net/"
+      "api\\.easy-orders\\.net"
     ]
   },
   "Easy Pie Chart": {
@@ -1533,6 +1533,9 @@
       "freemium",
       "mid"
     ],
+    "requires": [
+      "WordPress"
+    ],
     "saas": true,
     "website": "https://www.elasticpress.io/"
   },
@@ -1819,6 +1822,20 @@
     ],
     "saas": true,
     "website": "https://www.getelevar.com"
+  },
+  "ElevenLabs": {
+    "cats": [
+      112
+    ],
+    "description": "ElevenLabs provides AI speech synthesis and voice cloning services.",
+    "dns": {
+      "TXT": [
+        "^elevenlabs="
+      ]
+    },
+    "icon": "ElevenLabs.svg",
+    "saas": true,
+    "website": "https://elevenlabs.io"
   },
   "Eleventy": {
     "cats": [
@@ -2201,6 +2218,24 @@
     ],
     "website": "https://www.emailjs.com"
   },
+  "EmailOctopus": {
+    "cats": [
+      75
+    ],
+    "description": "EmailOctopus is an email marketing and newsletter service whose signup forms are embedded on customer websites.",
+    "icon": "EmailOctopus.png",
+    "js": {
+      "emailOctopus": "",
+      "emailoctopus": ""
+    },
+    "scriptSrc": [
+      "emailoctopus\\.com/bundles"
+    ],
+    "website": "https://emailoctopus.com",
+    "xhr": [
+      "emailoctopus\\.com"
+    ]
+  },
   "Emanda": {
     "cats": [
       32
@@ -2283,6 +2318,9 @@
     "meta": {
       "generator": "^embed-optimizer ([\\d.]+)?\\;version:\\1"
     },
+    "requires": [
+      "WordPress"
+    ],
     "website": "https://wordpress.org/plugins/embed-optimizer/"
   },
   "Embed PDF Viewer": {
@@ -2644,6 +2682,28 @@
     },
     "website": "https://enamad.ir/"
   },
+  "Encharge": {
+    "cats": [
+      32,
+      75
+    ],
+    "cookies": {
+      "encheventsnippet": ""
+    },
+    "description": "Encharge is a marketing automation platform that sends behavior-based emails and tracks website visitor activity.",
+    "icon": "Encharge.png",
+    "js": {
+      "EncTracking": "",
+      "EnchargeTracking": ""
+    },
+    "scriptSrc": [
+      "resources-app\\.encharge\\.io/(?:encharge-tracking|embed-production)"
+    ],
+    "website": "https://encharge.io",
+    "xhr": [
+      "\\.encharge\\.io"
+    ]
+  },
   "Endurance Page Cache": {
     "cats": [
       87,
@@ -2764,6 +2824,9 @@
     "meta": {
       "generator": "^auto-sizes ([\\d.]+)?\\;version:\\1"
     },
+    "requires": [
+      "WordPress"
+    ],
     "website": "https://wordpress.org/plugins/auto-sizes/"
   },
   "Enigma": {
@@ -3499,6 +3562,16 @@
     ],
     "website": "https://eshopcrm.com"
   },
+  "Eskimi": {
+    "cats": [
+      36
+    ],
+    "icon": "Eskimi.png",
+    "scripts": [
+      "eskimi\\.com"
+    ],
+    "website": "https://business.eskimi.com"
+  },
   "EspoCRM": {
     "cats": [
       53
@@ -3620,6 +3693,9 @@
       "<div[^>]+class=[\"']wp-block-essential-blocks-*"
     ],
     "icon": "essential-blocks.png",
+    "requires": [
+      "WordPress"
+    ],
     "website": "https://essential-blocks.com"
   },
   "Essential JS 2": {
@@ -3636,6 +3712,25 @@
     "icon": "Syncfusion.svg",
     "oss": true,
     "website": "https://www.syncfusion.com/javascript-ui-controls"
+  },
+  "eStat Streaming": {
+    "cats": [
+      10
+    ],
+    "description": "eStat Streaming is Médiamétrie's streaming audio/video audience measurement tag used by French radio, TV and media websites.",
+    "icon": "eStat Streaming.png",
+    "js": {
+      "eStat_PJS": "",
+      "_eStat_Whap_loaded_func": "",
+      "_eStat_Whap_loaded": ""
+    },
+    "scriptSrc": [
+      "(?:prof|w{1,2}|perso|playtime)\\.estat\\.com/"
+    ],
+    "website": "https://www.mediametrie.fr",
+    "xhr": [
+      "\\.estat\\.com"
+    ]
   },
   "Estate Track": {
     "cats": [
@@ -3950,6 +4045,9 @@
       "link#eventon_dynamic_styles-css, link[href*='/css/eventon_styles\\.css']"
     ],
     "icon": "eventon.svg",
+    "requires": [
+      "WordPress"
+    ],
     "website": "https://www.myeventon.com"
   },
   "Everflow": {
@@ -4180,6 +4278,26 @@
     "saas": true,
     "website": "https://www.evolvemediallc.com"
   },
+  "evoSeller": {
+    "cats": [
+      32,
+      53
+    ],
+    "description": "evoSeller is a CRM for e-commerce and service businesses with WhatsApp messaging, marketing automation, campaigns and AI agents.",
+    "icon": "evoSeller.svg",
+    "js": {
+      "evoSeller.version": "^([\\d.]+)$\\;version:\\1"
+    },
+    "pricing": [
+      "mid",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "//(?:api|app)\\.evoseller\\.com/(?:tracker|popups|loja)\\.js"
+    ],
+    "website": "https://evoseller.com"
+  },
   "Evvnt": {
     "cats": [
       72,
@@ -4315,6 +4433,32 @@
       "track\\.exactvisitor\\.com"
     ],
     "website": "https://exactvisitor.com"
+  },
+  "ExaSpark": {
+    "cats": [
+      51,
+      112
+    ],
+    "description": "ExaSpark is an AI app builder that builds, publishes and hosts websites and Android apps from a text prompt.",
+    "dom": {
+      "a#spk-badge[data-spk-badge][href^='https://exaspark.ai/']": {
+        "exists": ""
+      }
+    },
+    "icon": "ExaSpark.svg",
+    "meta": {
+      "generator": "^ExaSpark$"
+    },
+    "pricing": [
+      "freemium",
+      "low",
+      "recurring"
+    ],
+    "saas": true,
+    "url": [
+      "^https?://[a-z0-9-]+\\.exaspark\\.app/"
+    ],
+    "website": "https://exaspark.ai"
   },
   "Excel Impact": {
     "cats": [

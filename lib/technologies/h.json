@@ -33,6 +33,52 @@
     ],
     "website": "https://github.com/lrsjng/h5ai"
   },
+  "HackerOne": {
+    "cats": [
+      16
+    ],
+    "description": "HackerOne is a vulnerability disclosure and bug bounty platform.",
+    "dns": {
+      "TXT": [
+        "h1-domain-verification="
+      ]
+    },
+    "icon": "HackerOne.svg",
+    "saas": true,
+    "website": "https://www.hackerone.com"
+  },
+  "Hackle": {
+    "cats": [
+      74,
+      85,
+      10,
+      32,
+      53
+    ],
+    "description": "Hackle is an experimentation and growth platform providing A/B testing, feature flags, product analytics, and behavioral messaging.",
+    "html": [
+      "HACKLE_SDK_KEY"
+    ],
+    "icon": "Hackle.png",
+    "js": {
+      "HACKLE_PRELOAD_CLIENT": "",
+      "Hackle": "",
+      "HacklePlugin": "",
+      "_hackle": "",
+      "_hackleCafe24App": "",
+      "hackleClient": ""
+    },
+    "saas": true,
+    "scriptSrc": [
+      "@hackler/javascript-sdk@([\\d.]+)/\\;version:\\1",
+      "@hackler/javascript-sdk",
+      "\\.hackle\\.io/"
+    ],
+    "website": "https://hackle.io",
+    "xhr": [
+      "(?:sdk-api|client-sdk|event-api|event|monitoring|static|cdn\\d*)\\.hackle\\.io"
+    ]
+  },
   "Haddock": {
     "cats": [
       4
@@ -245,6 +291,24 @@
       "\\.hapana\\.com/"
     ],
     "website": "https://www.hapana.com"
+  },
+  "Happierleads": {
+    "cats": [
+      10
+    ],
+    "description": "Happierleads is a B2B visitor-identification and lead-generation platform that reveals the companies visiting a website.",
+    "icon": "Happierleads.png",
+    "js": {
+      "Happierleads": "",
+      "hlRunning": ""
+    },
+    "scriptSrc": [
+      "rest\\.happierleads\\.com"
+    ],
+    "website": "https://www.happierleads.com",
+    "xhr": [
+      "(?:rest|session-recordings)\\.happierleads\\.com"
+    ]
   },
   "Happy Meal Prep": {
     "cats": [
@@ -463,6 +527,20 @@
     ],
     "website": "https://www.goharness.com/nonprofits"
   },
+  "HashiCorp Cloud Platform": {
+    "cats": [
+      62
+    ],
+    "description": "HashiCorp Cloud Platform is the managed service offering for HashiCorp products such as Terraform, Vault, Consul and Boundary.",
+    "dns": {
+      "TXT": [
+        "hcp-domain-verification="
+      ]
+    },
+    "icon": "HashiCorp.svg",
+    "saas": true,
+    "website": "https://www.hashicorp.com/cloud"
+  },
   "Hashnode": {
     "cats": [
       11
@@ -562,6 +640,21 @@
       "cdn\\.blog\\.st-hatena\\.com/"
     ],
     "website": "https://hatenablog.com"
+  },
+  "Have I Been Pwned": {
+    "cats": [
+      16
+    ],
+    "description": "Have I Been Pwned is a data breach notification service that lets organisations monitor breached email addresses on domains they have verified.",
+    "dns": {
+      "TXT": [
+        "have-i-been-pwned-verification=",
+        "hibp-verify="
+      ]
+    },
+    "icon": "Have I Been Pwned.png",
+    "saas": true,
+    "website": "https://haveibeenpwned.com"
   },
   "HawkSearch": {
     "cats": [
@@ -1130,6 +1223,28 @@
       "\\.helponclick\\.com"
     ],
     "website": "https://helponclick.com"
+  },
+  "Helpvane": {
+    "cats": [
+      52
+    ],
+    "description": "Helpvane is an AI customer support chat widget and shopper assistant for websites and online stores.",
+    "dom": {
+      "div[data-helpvane-widget]": {
+        "exists": ""
+      }
+    },
+    "icon": "Helpvane.svg",
+    "js": {
+      "HelpvaneWidget": ""
+    },
+    "meta": {
+      "generator": "^Helpvane$"
+    },
+    "scriptSrc": [
+      "helpvane\\.com/widget/widget\\.js"
+    ],
+    "website": "https://helpvane.com"
   },
   "Helpwise": {
     "cats": [
@@ -2248,6 +2363,9 @@
     "cats": [
       6
     ],
+    "cookies": {
+      "HOROSHOP_PHPSESSID": ""
+    },
     "description": "Horoshop is an all-in-one platform designed to support launching and managing online stores tailored for businesses in  Ukraine.",
     "js": {
       "Horoshop.Widgets": "",
@@ -2653,6 +2771,20 @@
     },
     "icon": "HP.svg",
     "website": "https://hp.com"
+  },
+  "HPE GreenLake": {
+    "cats": [
+      63
+    ],
+    "description": "HPE GreenLake is Hewlett Packard Enterprise's hybrid cloud platform delivering infrastructure as a service.",
+    "dns": {
+      "TXT": [
+        "hpe-greenlake-domain-verification="
+      ]
+    },
+    "icon": "HPE GreenLake.svg",
+    "saas": true,
+    "website": "https://www.hpe.com/us/en/greenlake.html"
   },
   "HrFlow.ai": {
     "cats": [
@@ -3483,6 +3615,22 @@
       "\\.hyperlane\\.co/"
     ],
     "website": "https://hyperlane.co"
+  },
+  "Hypernode": {
+    "cats": [
+      88
+    ],
+    "description": "Hypernode is a managed ecommerce hosting platform by Byte (Netherlands); hosted domains use ns*.hypernode.com nameservers or point at *.hypernode.io via CNAME.",
+    "dns": {
+      "CNAME": [
+        "\\.hypernode\\.io"
+      ],
+      "NS": [
+        "\\.hypernode\\.com"
+      ]
+    },
+    "icon": "Hypernode.png",
+    "website": "https://www.hypernode.com"
   },
   "Hyperspeed": {
     "cats": [

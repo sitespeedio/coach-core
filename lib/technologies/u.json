@@ -17,6 +17,20 @@
     "saas": true,
     "website": "https://u-komi.com/en/"
   },
+  "Uber": {
+    "cats": [
+      19
+    ],
+    "description": "Uber domain verification, used by Uber for Business to prove ownership of a company domain.",
+    "dns": {
+      "TXT": [
+        "uber-domain-verification="
+      ]
+    },
+    "icon": "Uber.svg",
+    "saas": true,
+    "website": "https://www.uber.com"
+  },
   "Ubercart": {
     "cats": [
       6
@@ -489,10 +503,7 @@
     "url": [
       "/umbraco/login\\.aspx(?:$|\\?)"
     ],
-    "website": "https://umbraco.com/",
-    "xhr": [
-      "/umbraco/api/"
-    ]
+    "website": "https://umbraco.com/"
   },
   "UMI.CMS": {
     "cats": [
@@ -780,6 +791,7 @@
     "cats": [
       28
     ],
+    "cpe": "cpe:2.3:a:ui:unifi_network_application:*:*:*:*:*:*:*:*",
     "description": "UniFi OS is the operating system for UniFi products, which provides a user interface.",
     "icon": "UniFi_OS.svg",
     "js": {

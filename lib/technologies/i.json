@@ -111,6 +111,20 @@
     "saas": true,
     "website": "https://www.ibexa.co"
   },
+  "IBM": {
+    "cats": [
+      19
+    ],
+    "description": "IBM enterprise domain claim, used by IBMid to verify ownership of a domain for IBM Cloud and IBM account management.",
+    "dns": {
+      "TXT": [
+        "^ibmid="
+      ]
+    },
+    "icon": "IBM.svg",
+    "saas": true,
+    "website": "https://www.ibm.com"
+  },
   "IBM Carbon Design System": {
     "cats": [
       66
@@ -185,6 +199,9 @@
       "Icegram": "",
       "icegram_data": ""
     },
+    "requires": [
+      "WordPress"
+    ],
     "saas": true,
     "scriptSrc": [
       "/wp-content/plugins/icegram/.*main\\.min\\.js\\?ver=([\\d\\.]+)\\;version:\\1"
@@ -351,6 +368,20 @@
     },
     "icon": "idCloudHost.svg",
     "website": "https://idcloudhost.com"
+  },
+  "Ideal Media": {
+    "cats": [
+      36
+    ],
+    "description": "Ideal Media is a content-recommendation advertising network (MGID family); publishers embed a site loader script from jsc.idealmedia.io.",
+    "icon": "Ideal Media.png",
+    "scriptSrc": [
+      "jsc\\.idealmedia\\.io/"
+    ],
+    "website": "https://idealmedia.io",
+    "xhr": [
+      "\\.idealmedia\\.io"
+    ]
   },
   "Ideasoft": {
     "cats": [
@@ -710,6 +741,9 @@
     "meta": {
       "generator": "^dominant-color-images ([\\d.]+)?\\;version:\\1"
     },
+    "requires": [
+      "WordPress"
+    ],
     "website": "https://wordpress.org/plugins/dominant-color-images/"
   },
   "Image Prioritizer": {
@@ -722,6 +756,9 @@
     "meta": {
       "generator": "^image-prioritizer ([\\d.]+)?\\;version:\\1"
     },
+    "requires": [
+      "WordPress"
+    ],
     "website": "https://wordpress.org/plugins/image-prioritizer/"
   },
   "Image Relay": {
@@ -945,14 +982,22 @@
     "cats": [
       71
     ],
+    "cookies": {
+      "ir_gbd": "",
+      "ir_pi": ""
+    },
     "description": "Impact helps businesses contract and pay partners.",
     "icon": "Impact.svg",
     "js": {
       "ImpactRadiusEvent": "",
-      "irEvent": ""
+      "irEvent": "",
+      "ire": "",
+      "ire_o": "",
+      "impactDataLayer": ""
     },
     "scriptSrc": [
-      "d\\.impactradius-event\\.com"
+      "d\\.impactradius-event\\.com",
+      "utt\\.impactcdn\\.com"
     ],
     "website": "https://impact.com/"
   },
@@ -2814,7 +2859,7 @@
     "saas": true,
     "website": "https://ipapi.co",
     "xhr": [
-      "ipapi\\.co/"
+      "(?:^|\\.)ipapi\\.co$"
     ]
   },
   "IPB": {
@@ -2950,7 +2995,7 @@
     ],
     "website": "https://ipinfo.io",
     "xhr": [
-      "ipinfo\\.io/"
+      "ipinfo\\.io"
     ]
   },
   "IPInfoDB": {

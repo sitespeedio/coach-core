@@ -215,6 +215,9 @@
       "low",
       "recurring"
     ],
+    "requires": [
+      "WordPress"
+    ],
     "saas": true,
     "scripts": [
       "\\.rafflepress\\.com"
@@ -996,7 +999,7 @@
       }
     },
     "html": [
-      "<[^>]+data-react"
+      "<[^<>]+data-react"
     ],
     "icon": "React.svg",
     "js": {
@@ -1414,7 +1417,8 @@
     "description": "Rebuy offers personlisation solutions for ecommerce sites.",
     "icon": "Rebuy.svg",
     "implies": [
-      "Cart Functionality"
+      "Cart Functionality",
+      "Shopify"
     ],
     "js": {
       "rebuyConfig": ""
@@ -1741,6 +1745,23 @@
     ],
     "saas": true,
     "website": "https://recop.jp"
+  },
+  "Recova": {
+    "cats": [
+      10
+    ],
+    "description": "Recova is an e-commerce conversion and cart-recovery tool that tracks shopper behavior to recover abandoned carts.",
+    "icon": "Recova.png",
+    "js": {
+      "recovaOrderTracking": ""
+    },
+    "scriptSrc": [
+      "api\\.recova\\.ai/recova_client(?:\\.min)?\\.js"
+    ],
+    "website": "https://recova.ai",
+    "xhr": [
+      "api\\.recova\\.ai"
+    ]
   },
   "RecoverMyCart": {
     "cats": [
@@ -3499,7 +3520,6 @@
   },
   "Retention.com": {
     "cats": [
-      100,
       36
     ],
     "description": "Retention.com's identity resolution software helps Shopify merchants recover lost shoppers.",
@@ -5096,9 +5116,9 @@
   },
   "Rofofk": {
     "cats": [
-		1,
-		6
-	],
+      1,
+      6
+    ],
     "description": "Rofofk is an Arabic multi-tenant e-commerce SaaS platform.",
     "headers": {
       "X-Powered-By": "Rofofk"

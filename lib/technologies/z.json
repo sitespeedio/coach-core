@@ -217,6 +217,24 @@
     ],
     "website": "https://zanox.com"
   },
+  "Zapier": {
+    "cats": [
+      47
+    ],
+    "description": "Zapier is a workflow automation platform that connects apps and services to build automated workflows (Zaps) without code. The zapier-domain-verification-challenge TXT record confirms domain ownership for Zapier services.",
+    "dns": {
+      "TXT": [
+        "zapier-domain-verification-challenge="
+      ]
+    },
+    "icon": "Zapier.svg",
+    "pricing": [
+      "payg",
+      "freemium"
+    ],
+    "saas": true,
+    "website": "https://zapier.com"
+  },
   "Zapiet": {
     "cats": [
       6
@@ -323,6 +341,23 @@
       "Cart Functionality"
     ],
     "website": "https://www.zeald.com"
+  },
+  "Zeeg": {
+    "cats": [
+      72
+    ],
+    "description": "Zeeg is an appointment-scheduling platform whose booking widgets are embedded via assets.zeeg.me.",
+    "icon": "Zeeg.png",
+    "js": {
+      "Zeeg": ""
+    },
+    "scriptSrc": [
+      "assets\\.zeeg\\.me/embed\\.min\\.js"
+    ],
+    "website": "https://zeeg.me",
+    "xhr": [
+      "(?:api|assets|uploads|page-analytics)\\.zeeg\\.me"
+    ]
   },
   "ZeeMaps": {
     "cats": [
@@ -561,6 +596,23 @@
       "cdn\\.smooch\\.io/"
     ],
     "website": "https://www.zendesk.com/platform/conversations"
+  },
+  "Zendesk Widget": {
+    "cats": [
+      5
+    ],
+    "dom": [
+      "script#ze-snippet"
+    ],
+    "icon": "Zendesk Widget.png",
+    "js": {
+      "zEACLoaded": "",
+      "zEmbed": ""
+    },
+    "scriptSrc": [
+      "static\\.zdassets\\.com/ekr/snippet\\.js"
+    ],
+    "website": "https://developer.zendesk.com"
   },
   "Zenfolio": {
     "cats": [
@@ -1075,6 +1127,9 @@
     ],
     "description": "Zipify OCU allows you to add upsells and cross-sells to your checkout sequence.",
     "icon": "Zipify OCU.svg",
+    "implies": [
+      "Shopify"
+    ],
     "pricing": [
       "mid",
       "recurring"
@@ -1514,6 +1569,34 @@
       "wp-content/plugins/zoodpay/(?:.+\\?ver=([\\d\\.]+))?\\;version:\\1"
     ],
     "website": "https://www.zoodpay.com"
+  },
+  "Zoom": {
+    "cats": [
+      19
+    ],
+    "description": "Zoom is a video conferencing and collaboration platform.",
+    "dns": {
+      "TXT": [
+        "^ZOOM_verify_",
+        "zoom-domain-verification="
+      ]
+    },
+    "icon": "Zoom.png",
+    "saas": true,
+    "website": "https://www.zoom.com"
+  },
+  "Zoomd": {
+    "cats": [
+      36
+    ],
+    "icon": "Zoomd.png",
+    "js": {
+      "Zoomd": ""
+    },
+    "scripts": [
+      "sphereup\\.com/zoomd"
+    ],
+    "website": "https://zoomd.com"
   },
   "Zoominfo": {
     "cats": [

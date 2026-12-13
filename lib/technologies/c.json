@@ -297,6 +297,19 @@
     ],
     "website": "https://www.calendarwiz.com/"
   },
+  "Calendesk": {
+    "cats": [
+      72
+    ],
+    "dom": [
+      "iframe[src*='.calendesk.net']"
+    ],
+    "icon": "Calendesk.png",
+    "js": {
+      "Calendesk": ""
+    },
+    "website": "https://calendesk.com"
+  },
   "Calendly": {
     "cats": [
       72
@@ -652,6 +665,11 @@
       51
     ],
     "description": "Canva is an online graphic design platform that allows users to create various visual content using pre-designed templates and a library of elements.",
+    "dns": {
+      "TXT": [
+        "canva-site-verification="
+      ]
+    },
     "icon": "Canva.svg",
     "js": {
       "canva_debounceResize": "",
@@ -1090,6 +1108,16 @@
     "saas": true,
     "website": "https://cargoserver.ch"
   },
+  "Caroda": {
+    "cats": [
+      36
+    ],
+    "icon": "Caroda.png",
+    "scripts": [
+      "caroda\\.io"
+    ],
+    "website": "https://www.caroda.io"
+  },
   "Carrd": {
     "cats": [
       51
@@ -1185,7 +1213,7 @@
     "url": [
       "/(?:cart|order|basket|trolley|bag|shoppingbag|checkout)"
     ],
-    "website": "https://www.wappalyzer.com/technologies/ecommerce/cart-functionality"
+    "website": "https://en.wikipedia.org/wiki/Shopping_cart_software"
   },
   "Cart.com": {
     "cats": [
@@ -1351,6 +1379,25 @@
     ],
     "website": "https://www.cartkit.com"
   },
+  "Cartline": {
+    "cats": [
+      6
+    ],
+    "description": "Cartline is a Pakistani ecommerce and WhatsApp-commerce platform for creating online stores with cart, checkout and order management. Part of the One Line commerce suite.",
+    "headers": {
+      "x-cartline-platform": "cartline\\.pk"
+    },
+    "icon": "Cartline.svg",
+    "js": {
+      "Cartline.platform": "^Cartline$"
+    },
+    "meta": {
+      "application-name": "^Cartline$",
+      "generator": "^Cartline$"
+    },
+    "saas": true,
+    "website": "https://cartline.pk"
+  },
   "CARTO Analytics": {
     "cats": [
       35
@@ -1458,6 +1505,18 @@
     ],
     "website": "https://www.carts.guru"
   },
+  "Cartsome": {
+    "cats": [
+      6
+    ],
+    "description": "Cartsome is a software-as-a-service ecommerce platform for running online shops.",
+    "icon": "Cartsome.svg",
+    "meta": {
+      "generator": "^Cartsome$"
+    },
+    "saas": true,
+    "website": "https://cartsome.com"
+  },
   "CartStack": {
     "cats": [
       98
@@ -1498,6 +1557,9 @@
     ],
     "description": "Cartylabs is a Shopify application that provides a fast checkout experience and enables merchants to implement upsell and cross-sell features directly within the shopping cart.",
     "icon": "Cartylabs.svg",
+    "implies": [
+      "Shopify"
+    ],
     "pricing": [
       "low",
       "recurring"
@@ -1771,6 +1833,19 @@
       "\\.scripts\\.causalfunnel\\.com"
     ],
     "website": "https://www.causalfunnel.com"
+  },
+  "Cazamba": {
+    "cats": [
+      36
+    ],
+    "html": [
+      "id=.ad-cazamba"
+    ],
+    "icon": "Cazamba.png",
+    "scripts": [
+      "cazamba\\.com"
+    ],
+    "website": "https://cazamba.com"
   },
   "CCV Shop": {
     "cats": [
@@ -2308,6 +2383,19 @@
     "saas": true,
     "website": "https://channel.io"
   },
+  "Channel99": {
+    "cats": [
+      10
+    ],
+    "dom": [
+      "img[src*='api.c99.ai/']"
+    ],
+    "icon": "Channel99.png",
+    "scripts": [
+      "//api\\.c99\\.ai/api/v1/fire/"
+    ],
+    "website": "https://www.channel99.com/"
+  },
   "ChannelAdvisor": {
     "cats": [
       10,
@@ -2804,7 +2892,7 @@
     ],
     "website": "https://chatra.com",
     "xhr": [
-      "chat\\.chatra\\.io/"
+      "chat\\.chatra\\.io"
     ]
   },
   "Chatroll": {
@@ -3028,6 +3116,16 @@
     ],
     "website": "https://chayns.site"
   },
+  "CheckCherry": {
+    "cats": [
+      72
+    ],
+    "dom": [
+      "a[href*='checkcherry.com/reservation']"
+    ],
+    "icon": "CheckCherry.png",
+    "website": "https://www.checkcherry.com"
+  },
   "Checkfront": {
     "cats": [
       5,
@@ -3082,7 +3180,7 @@
     "saas": true,
     "website": "https://www.checklyhq.com",
     "xhr": [
-      "api\\.checklyhq\\.com/"
+      "api\\.checklyhq\\.com"
     ]
   },
   "Checkout Champ": {
@@ -3537,6 +3635,35 @@
     "saas": true,
     "website": "https://circle.so"
   },
+  "Cisco": {
+    "cats": [
+      37
+    ],
+    "description": "Cisco networking, collaboration and security services domain verification.",
+    "dns": {
+      "TXT": [
+        "cisco-ci-domain-verification=",
+        "ciscocidomainverification="
+      ]
+    },
+    "icon": "Cisco.svg",
+    "saas": true,
+    "website": "https://www.cisco.com"
+  },
+  "Cisco Intersight": {
+    "cats": [
+      19
+    ],
+    "description": "Cisco Intersight is a cloud-based infrastructure management platform.",
+    "dns": {
+      "TXT": [
+        "^intersight=[0-9a-f]{64}$"
+      ]
+    },
+    "icon": "Cisco.svg",
+    "saas": true,
+    "website": "https://intersight.com"
+  },
   "Citizen Space": {
     "cats": [
       1
@@ -3609,6 +3736,29 @@
       "checkout-static\\.citruspay\\.com/"
     ],
     "website": "https://consumers.citruspay.com/"
+  },
+  "cituro": {
+    "cats": [
+      72
+    ],
+    "description": "cituro is a German online appointment-scheduling tool whose booking widget can be embedded on customer websites.",
+    "dom": [
+      "iframe[src*='cituro.com']"
+    ],
+    "icon": "cituro.png",
+    "js": {
+      "cituroLoader": "",
+      "cituroOptions": "",
+      "cituroWidget": "",
+      "buildCituroOptions": ""
+    },
+    "scriptSrc": [
+      "app\\.cituro\\.com/"
+    ],
+    "website": "https://www.cituro.com",
+    "xhr": [
+      "(?:app|cdn)\\.cituro\\.com"
+    ]
   },
   "City Hive": {
     "cats": [
@@ -4110,6 +4260,25 @@
     ],
     "website": "https://clearout.io"
   },
+  "Clearpay": {
+    "cats": [
+      41,
+      91
+    ],
+    "description": "Clearpay is the UK and EU brand of Afterpay, a buy-now-pay-later payment service that lets shoppers split purchases into interest-free instalments.",
+    "icon": "Clearpay.png",
+    "js": {
+      "Clearpay": "",
+      "clearpay_js_snippet_version": "",
+      "clearpay_shop_currency": "",
+      "clearpay_product": ""
+    },
+    "scriptSrc": [
+      "static\\.afterpay\\.com/shopify-clearpay-javascript\\.js",
+      "\\.clearpay\\.co\\.uk/"
+    ],
+    "website": "https://www.clearpay.co.uk"
+  },
   "ClearSale": {
     "cats": [
       10
@@ -4226,6 +4395,16 @@
     ],
     "website": "https://www.clever.com"
   },
+  "Clever Advertising": {
+    "cats": [
+      36
+    ],
+    "icon": "Clever Advertising.png",
+    "scripts": [
+      "clevernt\\.com"
+    ],
+    "website": "https://cleveradvertising.com"
+  },
   "Cleverbridge": {
     "cats": [
       6
@@ -4268,6 +4447,19 @@
     "icon": "CleverInsight.svg",
     "saas": true,
     "website": "https://clever-insight.com"
+  },
+  "CleverPush": {
+    "cats": [
+      32
+    ],
+    "icon": "CleverPush.png",
+    "js": {
+      "CleverPush": ""
+    },
+    "scripts": [
+      "//static\\.cleverpush\\.com/sdk/cleverpush-chat\\.js"
+    ],
+    "website": "https://cleverpush.com"
   },
   "CleverReach": {
     "cats": [
@@ -4367,9 +4559,6 @@
     "js": {
       "cbtb": ""
     },
-    "scriptSrc": [
-      "r\\.wdfl\\.co"
-    ],
     "website": "https://www.clickbank.com/"
   },
   "Clickbooq": {
@@ -5116,6 +5305,22 @@
     "saas": true,
     "website": "https://cloudguard.ir"
   },
+  "Cloudbac": {
+    "cats": [
+      1,
+      51
+    ],
+    "description": "Cloudbac is a SaaS website builder and hosting platform for businesses.",
+    "headers": {
+      "X-Powered-By": "^Cloudbac$"
+    },
+    "icon": "Cloudbac.svg",
+    "meta": {
+      "generator": "^Cloudbac$"
+    },
+    "saas": true,
+    "website": "https://www.cloudbac.com"
+  },
   "Cloudbeds": {
     "cats": [
       72
@@ -5215,6 +5420,9 @@
       ],
       "SOA": [
         "\\.cloudflare\\.com"
+      ],
+      "TXT": [
+        "cloudflare_dashboard_sso="
       ]
     },
     "dom": [
@@ -5264,6 +5472,22 @@
     ],
     "website": "https://www.cloudflare.com"
   },
+  "Cloudflare DNS": {
+    "cats": [
+      88
+    ],
+    "description": "Cloudflare DNS is Cloudflare's authoritative DNS service; domains using it are served by *.ns.cloudflare.com nameservers.",
+    "dns": {
+      "NS": [
+        "\\.ns\\.cloudflare\\.com"
+      ],
+      "SOA": [
+        "\\.ns\\.cloudflare\\.com"
+      ]
+    },
+    "icon": "CloudFlare.svg",
+    "website": "https://www.cloudflare.com/application-services/products/dns/"
+  },
   "Cloudflare Rocket Loader": {
     "cats": [
       92
@@ -5307,6 +5531,20 @@
     ],
     "saas": true,
     "website": "https://www.cloudflare.com/products/turnstile"
+  },
+  "Cloudflare Turnstile for WooCommerce": {
+    "cats": [
+      87
+    ],
+    "description": "Cloudflare Turnstile Integration Plugin for WooCommerce adds Cloudflare Turnstile support to WooCommerce forms.",
+    "icon": "CloudFlare.svg",
+    "requires": [
+      "WordPress"
+    ],
+    "scriptSrc": [
+      "/wp-content/plugins/simple-cloudflare-turnstile/js/integrations/woocommerce\\.js(?:\\?ver=([\\d.]+))?\\;version:\\1"
+    ],
+    "website": "https://wordpress.org/plugins/simple-cloudflare-turnstile/"
   },
   "Cloudflare Workers": {
     "cats": [
@@ -5427,6 +5665,18 @@
       "poa"
     ],
     "website": "https://cloudinary.com"
+  },
+  "ClouDNS": {
+    "cats": [
+      88
+    ],
+    "dns": {
+      "NS": [
+        "\\.cloudns\\.(?:net|uk)"
+      ]
+    },
+    "icon": "ClouDNS.png",
+    "website": "https://www.cloudns.net/"
   },
   "Cloudrexx": {
     "cats": [
@@ -5942,6 +6192,9 @@
     ],
     "description": "Codetipi is a provider of WordPress themes and plugins designed for premium users.",
     "icon": "Codetipi.svg",
+    "requires": [
+      "WordPress"
+    ],
     "saas": true,
     "scripts": [
       "codetipi-"
@@ -6603,7 +6856,7 @@
     "saas": true,
     "website": "https://www.commercengine.io",
     "xhr": [
-      "prod\\.api\\.commercengine\\.io/"
+      "prod\\.api\\.commercengine\\.io"
     ]
   },
   "Commerce Server": {
@@ -6650,7 +6903,7 @@
       "chec/commerce\\.js"
     ],
     "url": [
-      "\\.spaces.chec\\.io"
+      "\\.spaces\\.chec\\.io"
     ],
     "website": "https://www.commercejs.com"
   },
@@ -6740,7 +6993,7 @@
     ],
     "website": "https://commercetools.com",
     "xhr": [
-      "\\.commercetools\\.com/"
+      "\\.commercetools\\.com"
     ]
   },
   "Commercio": {
@@ -6759,6 +7012,25 @@
       "(?:mycommercio|commerciostores)\\.com/"
     ],
     "website": "https://commercio.com"
+  },
+  "Commercy": {
+    "cats": [
+      6
+    ],
+    "description": "Commercy is an Argentine commerce platform that combines an online store, point of sale, inventory and ARCA/AFIP electronic invoicing in a single system.",
+    "icon": "Commercy.svg",
+    "implies": [
+      "Next.js"
+    ],
+    "meta": {
+      "generator": "^Commercy$"
+    },
+    "pricing": [
+      "low",
+      "recurring"
+    ],
+    "saas": true,
+    "website": "https://commercy.com.ar"
   },
   "Common Ground": {
     "cats": [
@@ -7129,6 +7401,9 @@
     ],
     "description": "Conjured provides Shopify brands with Shopify apps and custom development.",
     "icon": "Conjured.svg",
+    "implies": [
+      "Shopify"
+    ],
     "pricing": [
       "recurring",
       "mid"
@@ -7464,6 +7739,17 @@
     ],
     "saas": true,
     "website": "https://www.contentder.com"
+  },
+  "ContentExchange": {
+    "cats": [
+      36
+    ],
+    "html": [
+      "data-contentexchange-widget",
+      "href=\"https://tracker\\.contentexchange\\.me/"
+    ],
+    "icon": "ContentExchange.png",
+    "website": "https://www.contentexchange.me"
   },
   "Contentful": {
     "cats": [
@@ -8000,6 +8286,16 @@
     ],
     "website": "https://convertkit.com"
   },
+  "Converto": {
+    "cats": [
+      36
+    ],
+    "icon": "Converto.png",
+    "scripts": [
+      "converto\\.com"
+    ],
+    "website": "https://www.converto.com"
+  },
   "ConvertoBot": {
     "cats": [
       52
@@ -8261,6 +8557,9 @@
     ],
     "description": "Cookie Notice provides a simple, customizable website banner that can be used to help your website comply with certain cookie consent requirements under the EU GDPR cookie law and CCPA regulations and includes seamless integration with Cookie Compliance to help your site comply with the latest updates to existing consent laws.",
     "icon": "Cookie Notice.svg",
+    "requires": [
+      "WordPress"
+    ],
     "scriptSrc": [
       "/wp-content/plugins/cookie-notice/.+\\.js(?:\\?ver=(\\d+(?:\\.\\d+)+))?\\;version:\\1"
     ],
@@ -8368,6 +8667,26 @@
       "cookiehub\\.net/.*\\.js"
     ],
     "website": "https://www.cookiehub.com"
+  },
+  "CookieOfficer": {
+    "cats": [
+      67
+    ],
+    "cookies": {
+      "co_consent": ""
+    },
+    "description": "CookieOfficer is a consent management platform for websites with cookie scanning, automatic script blocking and Google Consent Mode v2 support.",
+    "icon": "CookieOfficer.svg",
+    "pricing": [
+      "low",
+      "freemium",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "cdn\\.cookieofficer\\.com/s/co-"
+    ],
+    "website": "https://cookieofficer.com"
   },
   "CookieYes": {
     "cats": [
@@ -8618,6 +8937,9 @@
     "pricing": [
       "freemium",
       "onetime"
+    ],
+    "requires": [
+      "WordPress"
     ],
     "saas": true,
     "website": "https://coreframework.com"
@@ -9093,6 +9415,9 @@
     ],
     "description": "Covet.pics is a customizable Shopify app for Instagram and Lookbook shoppable galleries.",
     "icon": "Covet.pics.svg",
+    "implies": [
+      "Shopify"
+    ],
     "pricing": [
       "low",
       "recurring"
@@ -10271,6 +10596,24 @@
     "icon": "Curaytor.svg",
     "saas": true,
     "website": "https://www.curaytor.com"
+  },
+  "Cursor": {
+    "cats": [
+      112
+    ],
+    "description": "Cursor is an AI-powered code editor (IDE) that uses large language models to generate, edit, and explain code. The cursor-domain-verification TXT record confirms domain ownership for Cursor services.",
+    "dns": {
+      "TXT": [
+        "cursor-domain-verification"
+      ]
+    },
+    "icon": "Cursor.svg",
+    "pricing": [
+      "payg",
+      "freemium"
+    ],
+    "saas": true,
+    "website": "https://www.cursor.com"
   },
   "Custobar": {
     "cats": [

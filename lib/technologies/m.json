@@ -508,18 +508,22 @@
       "maho_session": ""
     },
     "description": "Maho is a modern, open-source ecommerce platform forked from OpenMage, offering enhanced developer experience while maintaining Magento 1 compatibility.",
+    "dom": {
+      "script[data-maho-script], script[data-maho-nodefer]": {
+        "exists": ""
+      }
+    },
     "icon": "Maho.svg",
     "implies": [
-      "MySQL",
       "PHP"
     ],
+    "js": {
+      "mahoFetch": "",
+      "mahoOnReady": ""
+    },
     "scriptSrc": [
-      "js/maho-autocomplete\\.js",
-      "js/maho-captcha\\.js",
-      "js/maho-dialog\\.js",
-      "js/maho-load-on-intent\\.js",
-      "js/maho-passkey-tools\\.js",
-      "js/maho-tree\\.js"
+      "/mahominify/",
+      "/js/maho-(?:autocomplete|captcha|dialog|load-on-intent|passkey-tools|social-login|tree)[.-]"
     ],
     "website": "https://mahocommerce.com"
   },
@@ -599,6 +603,7 @@
       87,
       32
     ],
+    "cpe": "cpe:2.3:a:ibericode:mailchimp:*:*:*:*:*:wordpress:*:*",
     "description": "MailChimp for WordPress is an email marketing plugin that enables you to build subscriber lists.",
     "dom": [
       "link[href*='/wp-content/plugins/mailchimp-for-wp/']"
@@ -1774,7 +1779,7 @@
     },
     "oss": true,
     "scripts": [
-      "\\.marko(\\.js)?"
+      "\\.marko\\b"
     ],
     "website": "https://markojs.com"
   },
@@ -2365,6 +2370,19 @@
     },
     "icon": "MaxCDN.png",
     "website": "https://www.maxcdn.com"
+  },
+  "maxcluster": {
+    "cats": [
+      88
+    ],
+    "description": "maxcluster is a German e-commerce hosting provider; hosted domains use maxcluster.net nameservers.",
+    "dns": {
+      "NS": [
+        "\\.maxcluster\\.net"
+      ]
+    },
+    "icon": "maxcluster.png",
+    "website": "https://maxcluster.de"
   },
   "Maxemail": {
     "cats": [
@@ -3381,6 +3399,40 @@
     ],
     "website": "https://messagemedia.com"
   },
+  "Meta": {
+    "cats": [
+      19
+    ],
+    "description": "Meta domain verification, used by Meta Business to prove ownership of a domain for Facebook and Instagram business assets.",
+    "dns": {
+      "TXT": [
+        "facebook-domain-verification="
+      ]
+    },
+    "icon": "Meta.svg",
+    "saas": true,
+    "website": "https://about.meta.com"
+  },
+  "Metabase": {
+    "cats": [
+      10
+    ],
+    "cookies": {
+      "metabase.DEVICE": ""
+    },
+    "cpe": "cpe:2.3:a:metabase:metabase:*:*:*:*:*:*:*:*",
+    "description": "Metabase is an open-source business intelligence tool for querying databases and building dashboards.",
+    "dom": [
+      "script#_metabaseBootstrap"
+    ],
+    "icon": "Metabase.svg",
+    "js": {
+      "MetabaseBootstrap": "",
+      "MetabaseBootstrap.version.tag": "^v([\\d.]+)$\\;version:\\1"
+    },
+    "oss": true,
+    "website": "https://www.metabase.com"
+  },
   "MetaMap": {
     "cats": [
       69
@@ -3524,6 +3576,26 @@
       "/wp-content/plugins/metorik-helper(?:/.*)?(?:\\?.*)?$"
     ],
     "website": "https://metorik.com"
+  },
+  "Metricool": {
+    "cats": [
+      10
+    ],
+    "description": "Metricool is a social media management and analytics platform; its website tracker loads be.js from tracker.metricool.com and exposes the beTracker global.",
+    "dom": [
+      "img[src*=\"tracker.metricool.com/\"]"
+    ],
+    "icon": "Metricool.png",
+    "js": {
+      "beTracker": ""
+    },
+    "scriptSrc": [
+      "tracker\\.metricool\\.com/"
+    ],
+    "website": "https://metricool.com",
+    "xhr": [
+      "tracker\\.metricool\\.com"
+    ]
   },
   "Metrics Key": {
     "cats": [
@@ -3859,6 +3931,9 @@
     "dns": {
       "MX": [
         "outlook\\.com"
+      ],
+      "TXT": [
+        "^MS=(?:ms[\\w-]+|[0-9A-Fa-f]{40})$"
       ]
     },
     "icon": "Microsoft 365.svg",
@@ -4740,6 +4815,20 @@
     ],
     "website": "https://www.mirakl.com"
   },
+  "Miro": {
+    "cats": [
+      19
+    ],
+    "description": "Miro is a collaborative online whiteboard and visual workspace platform.",
+    "dns": {
+      "TXT": [
+        "miro-verification="
+      ]
+    },
+    "icon": "Miro.png",
+    "saas": true,
+    "website": "https://miro.com"
+  },
   "mirrAR": {
     "cats": [
       105
@@ -4799,7 +4888,7 @@
     "saas": true,
     "website": "https://miso.ai",
     "xhr": [
-      "\\.askmiso\\.com/"
+      "\\.askmiso\\.com"
     ]
   },
   "MissionSuite": {
@@ -5315,6 +5404,24 @@
     ],
     "website": "https://www.modalforms.com"
   },
+  "Model Context Protocol": {
+    "cats": [
+      112
+    ],
+    "description": "Model Context Protocol (MCP) is an open protocol that connects AI applications to external tools and data sources.",
+    "headers": {
+      "Access-Control-Allow-Headers": "\\bmcp-(?:session-id|protocol-version)\\b",
+      "Access-Control-Expose-Headers": "\\bmcp-(?:session-id|protocol-version)\\b",
+      "Mcp-Session-Id": "",
+      "WWW-Authenticate": "resource_metadata=\"https?://[^\"]+/\\.well-known/oauth-protected-resource/mcp/?\""
+    },
+    "icon": "Model Context Protocol.svg",
+    "oss": true,
+    "text": [
+      "^This URL can only be accessed with a MCP client\\.$"
+    ],
+    "website": "https://modelcontextprotocol.io"
+  },
   "Modelo": {
     "cats": [
       105
@@ -5362,6 +5469,9 @@
     "meta": {
       "generator": "^webp-uploads ([\\d.]+)?\\;version:\\1"
     },
+    "requires": [
+      "WordPress"
+    ],
     "website": "https://wordpress.org/plugins/webp-uploads/"
   },
   "Modernizr": {
@@ -5458,6 +5568,9 @@
     },
     "pricing": [
       "onetime"
+    ],
+    "requires": [
+      "WordPress"
     ],
     "saas": true,
     "website": "https://wp-modula.com"
@@ -5964,6 +6077,20 @@
     "description": "MongoDB is a document-oriented NoSQL database used for high volume data storage.",
     "icon": "MongoDB.svg",
     "website": "https://www.mongodb.org"
+  },
+  "MongoDB Atlas": {
+    "cats": [
+      34
+    ],
+    "description": "MongoDB Atlas is MongoDB's managed multi-cloud database service.",
+    "dns": {
+      "TXT": [
+        "mongodb-site-verification="
+      ]
+    },
+    "icon": "MongoDB.svg",
+    "saas": true,
+    "website": "https://www.mongodb.com/atlas"
   },
   "Mongrel": {
     "cats": [
@@ -6481,9 +6608,9 @@
   },
   "Motion.page": {
     "cats": [
-      87
+      59
     ],
-    "description": "Motion.page is a WordPress animation plugin utilizing GSAP and ScrollTrigger.",
+    "description": "Motion.page is a visual animation builder available as a WordPress plugin and as a desktop app.",
     "icon": "Motion.Page.svg",
     "js": {
       "MOTIONPAGE_FRONT.version": "^([0-9\\.]+)$\\;version:\\1"
@@ -7083,6 +7210,27 @@
     "saas": true,
     "website": "https://www.mux.com"
   },
+  "MVD Studio": {
+    "cats": [
+      1,
+      6
+    ],
+    "description": "MVD Studio is a Laravel-based platform built by MVD Studio (Uruguay) for e-commerce stores and bespoke web applications.",
+    "icon": "MVD Studio.svg",
+    "implies": [
+      "Laravel",
+      "PHP"
+    ],
+    "headers": {
+      "X-Built-By": "MVD Studio",
+      "X-Generator": "MVD Studio",
+      "X-Powered-By": "MVD Studio"
+    },
+    "meta": {
+      "generator": "MVD Studio"
+    },
+    "website": "https://mvdstudio.com.uy"
+  },
   "My Agile Privacy": {
     "cats": [
       67
@@ -7260,7 +7408,7 @@
     ],
     "website": "https://www.myfonts.com",
     "xhr": [
-      "\\.myfonts\\.net/"
+      "\\.myfonts\\.net"
     ]
   },
   "Myhkw player": {

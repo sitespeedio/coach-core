@@ -27,9 +27,13 @@
     ],
     "description": "F5 Distributed Cloud Services is a SaaS platform providing security, networking, and application management to deploy, secure, and operate applications in cloud-native environments.",
     "headers": {
-      "X-Volterra-Location": ""
+      "server": "^volt-(?:adc|cdn)$",
+      "x-volterra-location": ""
     },
     "icon": "F5DistributedCloudServices.svg",
+    "implies": [
+      "Envoy"
+    ],
     "saas": true,
     "website": "https://www.f5.com/products/distributed-cloud-services"
   },
@@ -50,6 +54,33 @@
     ],
     "saas": true,
     "website": "https://fabric.inc"
+  },
+  "Face Age": {
+    "cats": [
+      59,
+      112
+    ],
+    "description": "Face Age is an AI-powered JavaScript SDK for facial skin analysis.",
+    "dom": [
+      ".faceAge-main-module",
+      "iframe#FaceAge-module-iframe"
+    ],
+    "icon": "FaceAge.svg",
+    "js": {
+      "FaceAge.prototype.render": ""
+    },
+    "oss": true,
+    "saas": true,
+    "scriptSrc": [
+      "cdn\\.jsdelivr\\.net/npm/face-age@([\\d.]+)\\;version:\\1",
+      "cdn\\.jsdelivr\\.net/npm/face-age(?:/|$)",
+      "unpkg\\.com/face-age@([\\d.]+)\\;version:\\1",
+      "unpkg\\.com/face-age(?:/|$)"
+    ],
+    "website": "https://getfaceage.com",
+    "xhr": [
+      "core\\.getfaceage\\.com"
+    ]
   },
   "Facebook Ads": {
     "cats": [
@@ -137,12 +168,10 @@
     "implies": [
       "Facebook Pixel"
     ],
-    "website": "https://www.facebook.com/business/help/611774685654668?id=1205376682832142",
-    "xhr": [
-      "facebook\\.com/tr/",
-      "udff\\[em\\]=[a-fA-F0-9]{64}",
-      "udff\\[.+\\]=[a-fA-F0-9]+"
-    ]
+    "scripts": [
+      "fbq\\(\\s*['\"]init['\"]\\s*,\\s*['\"]?\\d+['\"]?\\s*,\\s*\\{"
+    ],
+    "website": "https://www.facebook.com/business/help/611774685654668?id=1205376682832142"
   },
   "Facil-iti": {
     "cats": [
@@ -206,6 +235,25 @@
     },
     "saas": true,
     "website": "https://www.faire.com"
+  },
+  "FalakCart": {
+    "cats": [
+      6
+    ],
+    "cookies": {
+      "falakcart-session": ""
+    },
+    "description": "FalakCart is an ecommerce platform for creating and hosting online stores, primarily serving merchants in Saudi Arabia and the Gulf region.",
+    "dom": [
+      "falak-maintenance-alert",
+      "[data-falak-part]"
+    ],
+    "icon": "FalakCart.svg",
+    "meta": {
+      "generator": "^FalakCart$"
+    },
+    "saas": true,
+    "website": "https://falakcart.com"
   },
   "FalguniThemes Nisarg": {
     "cats": [
@@ -993,6 +1041,19 @@
     "icon": "Fedora.svg",
     "website": "https://fedoraproject.org"
   },
+  "FeedAd": {
+    "cats": [
+      36
+    ],
+    "icon": "FeedAd.png",
+    "js": {
+      "feedad": ""
+    },
+    "scripts": [
+      "feedad\\.com"
+    ],
+    "website": "https://feedad.com"
+  },
   "Feedback Fish": {
     "cats": [
       13
@@ -1336,6 +1397,20 @@
     },
     "saas": true,
     "website": "https://www.fieldstack.com/platform/omnichannel-ecommerce-software"
+  },
+  "Figma": {
+    "cats": [
+      19
+    ],
+    "description": "Figma is a collaborative interface design and prototyping platform.",
+    "dns": {
+      "TXT": [
+        "figma-domain-verification="
+      ]
+    },
+    "icon": "Figma.png",
+    "saas": true,
+    "website": "https://www.figma.com"
   },
   "Filamentphp": {
     "cats": [
@@ -1833,6 +1908,26 @@
     "saas": true,
     "website": "https://firework.com"
   },
+  "First-id": {
+    "cats": [
+      36
+    ],
+    "cookies": {
+      "firstid": ""
+    },
+    "description": "First-id is a French first-party publisher ID solution; it sets the firstid cookie, loads its SDK from cdn.first-id.fr and calls the api-*.prod.first-id.fr endpoints.",
+    "icon": "First-id.png",
+    "js": {
+      "getFirstIdInfos": ""
+    },
+    "scriptSrc": [
+      "//cdn\\.first-id\\.fr/sdk/"
+    ],
+    "website": "https://www.first-id.fr",
+    "xhr": [
+      "\\.first-id\\.fr"
+    ]
+  },
   "FirstHive": {
     "cats": [
       97
@@ -2288,6 +2383,20 @@
     },
     "website": "https://www.flexcmp.com/cms/home"
   },
+  "Flexera": {
+    "cats": [
+      19
+    ],
+    "description": "Flexera provides IT asset management and software spend optimisation.",
+    "dns": {
+      "TXT": [
+        "flexera-domain-verification-"
+      ]
+    },
+    "icon": "Flexera.png",
+    "saas": true,
+    "website": "https://www.flexera.com"
+  },
   "FlexiFunnels": {
     "cats": [
       51
@@ -2303,6 +2412,28 @@
       "\\.flexifunnels\\.com"
     ],
     "website": "https://flexifunnels.com"
+  },
+  "Flexmail": {
+    "cats": [
+      75,
+      32
+    ],
+    "description": "Flexmail is a Belgian email marketing platform offering campaign management, embeddable forms and surveys.",
+    "dom": [
+      "iframe[src*=\"flexmail.eu\"]",
+      "form[action*=\"flexmail.eu\"]"
+    ],
+    "headers": {
+      "Content-Security-Policy": "(?:^|[^a-z])flexmail\\.eu"
+    },
+    "icon": "Flexmail.png",
+    "scriptSrc": [
+      "\\.flexmail\\.eu/"
+    ],
+    "website": "https://flexmail.be",
+    "xhr": [
+      "\\.flexmail\\.eu"
+    ]
   },
   "Flexmls": {
     "cats": [
@@ -2972,6 +3103,19 @@
       "payg"
     ],
     "website": "https://fly.io"
+  },
+  "Flyads": {
+    "cats": [
+      36
+    ],
+    "cookies": {
+      "flyid": ""
+    },
+    "description": "Flyads is an ad network serving from fly.codes and displayfly.com hosts and setting the flyid cookie.",
+    "website": "https://displayfly.com",
+    "xhr": [
+      "(?:\\.fly\\.codes|\\.displayfly\\.com)"
+    ]
   },
   "Flybook": {
     "cats": [
@@ -4443,6 +4587,19 @@
     ],
     "website": "https://fraudblocker.com"
   },
+  "fraud0": {
+    "cats": [
+      16
+    ],
+    "icon": "fraud0.png",
+    "scriptSrc": [
+      "(?:api|bt)\\.fraud0\\.com/"
+    ],
+    "website": "https://www.fraud0.com/",
+    "xhr": [
+      "(?:api|bt)\\.fraud0\\.com"
+    ]
+  },
   "FraudLabs Pro": {
     "cats": [
       16
@@ -4570,6 +4727,16 @@
     ],
     "website": "https://www.freespee.com"
   },
+  "Freestar": {
+    "cats": [
+      36
+    ],
+    "icon": "Freestar.png",
+    "js": {
+      "freestar": ""
+    },
+    "website": "https://freestar.com"
+  },
   "FreeTextBox": {
     "cats": [
       24
@@ -4602,6 +4769,24 @@
     "pricing": [],
     "saas": true,
     "website": "https://freewebstore.com"
+  },
+  "FreeWheel": {
+    "cats": [
+      36
+    ],
+    "description": "FreeWheel (Comcast) is a video ad-serving and ad-management platform whose ad/user-sync calls are made to FreeWheel ad servers such as fwmrm.net.",
+    "dom": [
+      "img[src*=\"fwmrm.net\"]",
+      "iframe[src*=\"fwmrm.net\"]"
+    ],
+    "icon": "FreeWheel.png",
+    "scriptSrc": [
+      "fwmrm\\.net"
+    ],
+    "website": "https://www.freewheel.com",
+    "xhr": [
+      "fwmrm\\.net"
+    ]
   },
   "Frequenceo": {
     "cats": [
@@ -4871,7 +5056,7 @@
     ],
     "website": "https://friendlycaptcha.com",
     "xhr": [
-      "api.friendlycaptcha.com"
+      "(?:^|\\.)api\\.friendlycaptcha\\.com$"
     ]
   },
   "Frill": {

@@ -238,6 +238,35 @@
     "saas": true,
     "website": "https://dandomain.dk"
   },
+  "DanDomain email": {
+    "cats": [
+      75
+    ],
+    "description": "DanDomain email is the email hosting service provided by DanDomain, including webmail and Microsoft 365 plans.",
+    "dns": {
+      "MX": [
+        "mx\\d*\\.dandomain\\.dk"
+      ]
+    },
+    "icon": "DanDomain email.png",
+    "website": "https://dandomain.dk/e-mail"
+  },
+  "DanDomain hosting": {
+    "cats": [
+      88
+    ],
+    "description": "DanDomain hosting is a Danish web hosting and domain registration service, part of the team.blue group.",
+    "dns": {
+      "NS": [
+        "\\.dandomain\\.dk"
+      ],
+      "SOA": [
+        "\\.dandomain\\.dk"
+      ]
+    },
+    "icon": "DanDomain hosting.png",
+    "website": "https://dandomain.dk"
+  },
   "DanDomain Webshop": {
     "cats": [
       6
@@ -807,7 +836,7 @@
       "dcAPIKey": ""
     },
     "scriptSrc": [
-      "(?:((?:\\d+\\.)+\\d+)\\/(?:dc\\/)?)?dc(?:\\.leaflet)?\\.js\\;version:\\1"
+      "(?:((?:\\d+\\.)+\\d+)\\/(?:dc\\/)?)?(?:/|-)dc(?:\\.leaflet)?\\.js\\;version:\\1"
     ],
     "website": "https://dc-js.github.io/dc.js/"
   },
@@ -1241,6 +1270,19 @@
       "integration\\.delivra\\.com"
     ],
     "website": "https://www.delivra.com"
+  },
+  "Dell Technologies": {
+    "cats": [
+      19
+    ],
+    "description": "Dell Technologies provides a domain verification service for its business customers.",
+    "dns": {
+      "TXT": [
+        "^dell-technologies-domain-verification=[a-z0-9.-]+_[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}_[0-9]+$"
+      ]
+    },
+    "icon": "Dell.svg",
+    "website": "https://www.dell.com"
   },
   "Delm": {
     "cats": [
@@ -2061,6 +2103,16 @@
     "icon": "DigiCert.svg",
     "website": "https://www.digicert.com/"
   },
+  "digidip": {
+    "cats": [
+      71
+    ],
+    "icon": "digidip.png",
+    "scripts": [
+      "digidip\\.net"
+    ],
+    "website": "https://digidip.net"
+  },
   "DigiFi": {
     "cats": [
       6
@@ -2544,6 +2596,7 @@
       80,
       87
     ],
+    "cpe": "cpe:2.3:a:elegantthemes:divi:*:*:*:*:*:wordpress:*:*",
     "description": "Divi is a WordPress Theme and standalone WordPress plugin from Elegant themes that allows users to build websites using the visual drag-and-drop Divi page builder.",
     "dom": {
       "style#divi-style-parent-inline-inline-css": {
@@ -2751,6 +2804,11 @@
     "html": [
       "<!-- This comment is expected by the docker HEALTHCHECK  -->"
     ],
+    "dns": {
+      "TXT": [
+        "docker-verification="
+      ]
+    },
     "icon": "Docker.svg",
     "website": "https://www.docker.com/"
   },
@@ -3846,6 +3904,11 @@
       52
     ],
     "description": "Drift is a conversational marketing platform.",
+    "dns": {
+      "TXT": [
+        "drift-domain-verification="
+      ]
+    },
     "icon": "Drift.svg",
     "js": {
       "drift": "",
@@ -3951,6 +4014,35 @@
     },
     "icon": "Dropbox.svg",
     "website": "https://www.dropbox.com"
+  },
+  "Dropify": {
+    "cats": [
+      6
+    ],
+    "description": "Dropify is a hosted ecommerce platform for cash-on-delivery stores, mainly in North Africa and the Middle East.",
+    "headers": {
+      "X-Powered-By": "^Dropify$"
+    },
+    "icon": "Dropify.svg",
+    "implies": [
+      "Next.js"
+    ],
+    "js": {
+      "Dropify.store": ""
+    },
+    "meta": {
+      "generator": "^Dropify$"
+    },
+    "pricing": [
+      "low",
+      "payg",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "[/.]static-content-dropify\\.com/"
+    ],
+    "website": "https://dropify.shop"
   },
   "DropInBlog": {
     "cats": [
@@ -4489,6 +4581,11 @@
       "dtCookie1": ""
     },
     "description": "Dynatrace is a technology company that produces a software intelligence platform based on artificial intelligence to monitor and optimise application performance and development, IT infrastructure, and user experience for businesses and government agencies throughout the world.",
+    "dns": {
+      "TXT": [
+        "Dynatrace-site-verification="
+      ]
+    },
     "icon": "Dynatrace.svg",
     "js": {
       "dtrum": ""
@@ -4540,7 +4637,7 @@
     "saas": true,
     "website": "https://dyte.io",
     "xhr": [
-      "cdn\\.dyte\\.in/"
+      "cdn\\.dyte\\.in"
     ]
   }
 }
