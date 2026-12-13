@@ -59,13 +59,13 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "ava": "6.4.1",
-    "browsertime": "27.0.0",
     "eslint": "10.4.0",
     "eslint-config-prettier": "10.1.8",
     "eslint-plugin-prettier": "5.5.5",
     "eslint-plugin-unicorn": "64.0.0",
     "globals": "17.6.0",
     "prettier": "^3.4.2",
+    "selenium-webdriver": "4.43.0",
     "terser": "^5.37.0"
   },
   "homepage": "https://www.sitespeed.io/documentation/coach/",
