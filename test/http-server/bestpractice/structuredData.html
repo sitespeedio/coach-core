@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Structured data</title>
+  <!-- Block 1: fine -->
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Article", "headline": "A headline"}
+  </script>
+  <!-- Block 2: fine, a @graph with the @context at the top -->
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "A site"}, {"@type": "Organization", "name": "A company"}]}
+  </script>
+  <!-- Block 3: not valid JSON, a comma too many -->
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Product", "name": "A product",}
+  </script>
+  <!-- Block 4: no @type -->
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "name": "Something"}
+  </script>
+</head>
+<body>
+</body>
+</html>

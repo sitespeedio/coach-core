@@ -158,6 +158,28 @@ for (const browser of BROWSERS) {
       t.is(result.score, 90);
     }
   );
+
+  test.serial(
+    `Best practice / browser: ${browser} / We should find structured data that cannot be used`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners.get(browser).run('structuredData.js');
+      // Two of the four blocks are broken: invalid JSON and no @type
+      t.is(result.score, 50);
+      t.is(result.offending.length, 2);
+    }
+  );
+
+  test.serial(
+    `Best practice / browser: ${browser} / A page without structured data is fine`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners
+        .get(browser)
+        .run('structuredData.js', 'pageTitle.html');
+      t.is(result.score, 100);
+    }
+  );
 }
 
 // Firefox does not support the Layout Instability API
