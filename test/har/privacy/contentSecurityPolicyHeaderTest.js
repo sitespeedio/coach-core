@@ -60,3 +60,45 @@ test('Score the Content-Security-Policy header / scores the header when there is
   t.notRegex(advice.advice, /meta tag/);
 });
 
+// A copy of the fixture where the main document has this policy
+async function adviceForPolicy(policy) {
+  const base = await har.harFromTestFile('manyHeaders.har');
+  const clone = JSON.parse(JSON.stringify(base));
+  const headers = clone.log.entries[0].response.headers.filter(
+    (header) => header.name.toLowerCase() !== 'content-security-policy'
+  );
+  headers.push({ name: 'content-security-policy', value: policy });
+  clone.log.entries[0].response.headers = headers;
+  const result = await har.firstAdviceForHar(clone);
+  return result.privacy.adviceList.contentSecurityPolicyHeader;
+}
+
+test('Score the Content-Security-Policy header / inline styles cost less than inline scripts', async (t) => {
+  const styles = await adviceForPolicy(
+    "default-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'"
+  );
+  t.is(styles.score, 90);
+  t.regex(styles.advice, /for styles/);
+  t.notRegex(styles.advice, /inline scripts/);
+
+  const scripts = await adviceForPolicy(
+    "default-src 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'"
+  );
+  t.is(scripts.score, 60);
+  t.regex(scripts.advice, /for scripts/);
+});
+
+test('Score the Content-Security-Policy header / unsafe-inline in default-src counts for scripts and styles', async (t) => {
+  const advice = await adviceForPolicy(
+    "default-src 'self' 'unsafe-inline'; object-src 'none'"
+  );
+  t.is(advice.score, 50);
+});
+
+test('Score the Content-Security-Policy header / a strict script policy is not flagged for inline scripts', async (t) => {
+  const advice = await adviceForPolicy(
+    "default-src 'self'; object-src 'none'; script-src 'nonce-abc123' 'strict-dynamic' 'unsafe-inline'"
+  );
+  t.is(advice.score, 100);
+});
+
