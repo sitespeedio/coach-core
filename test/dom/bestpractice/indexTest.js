@@ -160,6 +160,50 @@ for (const browser of BROWSERS) {
   );
 
   test.serial(
+    `Best practice / browser: ${browser} / We should find a noindex robots meta tag`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners.get(browser).run('noindex.js');
+      t.is(result.score, 0);
+      t.is(result.offending.length, 1);
+    }
+  );
+
+  test.serial(
+    `Best practice / browser: ${browser} / A page without noindex can be indexed`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners
+        .get(browser)
+        .run('noindex.js', 'pageTitle.html');
+      t.is(result.score, 100);
+      t.is(result.offending.length, 0);
+    }
+  );
+
+  test.serial(
+    `Best practice / browser: ${browser} / We should find structured data that cannot be used`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners.get(browser).run('structuredData.js');
+      // Two of the four blocks are broken: invalid JSON and no @type
+      t.is(result.score, 50);
+      t.is(result.offending.length, 2);
+    }
+  );
+
+  test.serial(
+    `Best practice / browser: ${browser} / A page without structured data is fine`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners
+        .get(browser)
+        .run('structuredData.js', 'pageTitle.html');
+      t.is(result.score, 100);
+    }
+  );
+
+  test.serial(
     `Best practice / browser: ${browser} / We should find missing link preview tags`,
     async (t) => {
       t.timeout(60_000);

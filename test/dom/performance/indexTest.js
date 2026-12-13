@@ -28,6 +28,7 @@ for (const browser of BROWSERS) {
     async (t) => {
       t.timeout(60_000);
       const result = await runners.get(browser).run('avoidScalingImages.js');
+      // Only the PNG: the two scaled SVG images do not count
       t.is(result.offending.length, 1);
     }
   );
