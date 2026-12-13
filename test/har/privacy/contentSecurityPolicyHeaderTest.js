@@ -1,5 +1,17 @@
 import test from 'ava';
 import har from '../../help/har.js';
+import * as api from '../../../lib/index.js';
+
+// Run the HAR rules with a DOM result that has this policy in a meta tag
+async function adviceWithMetaPolicy(fileName, metaPolicy) {
+  const harAdvice = await api.getHarAdvice();
+  const harJson = await har.harFromTestFile(fileName);
+  const domAdvice = {
+    advice: { info: { contentSecurityPolicyMeta: metaPolicy } }
+  };
+  const result = await api.analyseHar(harJson, harAdvice, domAdvice);
+  return result[0].advice.privacy.adviceList.contentSecurityPolicyHeader;
+}
 
 test('Score the Content-Security-Policy header / flags a CSP that allows unsafe-inline', async (t) => {
   // manyHeaders.har has:
@@ -26,3 +38,25 @@ test('Score the Content-Security-Policy header / scores 0 when no Content-Securi
   t.is(advice.score, 0);
   t.is(advice.offending.length, 1);
 });
+
+test('Score the Content-Security-Policy header / uses a policy in a meta tag when there is no header', async (t) => {
+  const advice = await adviceWithMetaPolicy(
+    'referrerPolicy.har',
+    "default-src 'self'; object-src 'none'"
+  );
+  t.is(advice.score, 100);
+  t.is(advice.offending.length, 0);
+  t.regex(advice.advice, /meta tag/);
+});
+
+test('Score the Content-Security-Policy header / scores the header when there is also a meta tag', async (t) => {
+  // The header in manyHeaders.har allows unsafe-inline, the meta tag does not
+  const advice = await adviceWithMetaPolicy(
+    'manyHeaders.har',
+    "default-src 'self'; object-src 'none'"
+  );
+  t.true(advice.score < 100);
+  t.regex(advice.advice, /unsafe-inline/);
+  t.notRegex(advice.advice, /meta tag/);
+});
+

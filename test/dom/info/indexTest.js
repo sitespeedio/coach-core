@@ -180,4 +180,15 @@ for (const browser of BROWSERS) {
       t.is(result.marks, 1);
     }
   );
+
+  test.serial(
+    `Info / browser: ${browser} / We should find a Content-Security-Policy in a meta tag`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners
+        .get(browser)
+        .run('contentSecurityPolicyMeta.js');
+      t.is(result, "default-src 'self'; object-src 'none'");
+    }
+  );
 }
