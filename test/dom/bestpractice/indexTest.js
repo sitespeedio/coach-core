@@ -158,6 +158,40 @@ for (const browser of BROWSERS) {
       t.is(result.score, 90);
     }
   );
+
+  test.serial(
+    `Best practice / browser: ${browser} / We should find missing link preview tags`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners.get(browser).run('linkPreview.js');
+      // og:description is missing and og:image is not a full URL
+      t.is(result.score, 50);
+      t.deepEqual(result.offending, ['og:description', '/img/preview.png']);
+    }
+  );
+
+  test.serial(
+    `Best practice / browser: ${browser} / A page with all link preview tags is fine`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners
+        .get(browser)
+        .run('linkPreview.js', 'linkPreviewAll.html');
+      t.is(result.score, 100);
+      t.is(result.offending.length, 0);
+    }
+  );
+
+  test.serial(
+    `Best practice / browser: ${browser} / A page without link preview tags gets 0`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners
+        .get(browser)
+        .run('linkPreview.js', 'pageTitle.html');
+      t.is(result.score, 0);
+    }
+  );
 }
 
 // Firefox does not support the Layout Instability API
