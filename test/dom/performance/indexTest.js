@@ -58,4 +58,16 @@ for (const browser of BROWSERS) {
       t.is(result.offending.length, 2);
     }
   );
+
+  test.serial(
+    `Performance advice HTTP/1 / browser: ${browser} / A global jQuery function without fn should not give an error`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners
+        .get(browser)
+        .run('jquery.js', 'jqueryWithoutFn.html');
+      t.is(result.score, 100);
+      t.is(result.offending.length, 0);
+    }
+  );
 }
