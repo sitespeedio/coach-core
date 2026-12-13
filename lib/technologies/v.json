@@ -86,6 +86,18 @@
     ],
     "website": "https://www.vagaro.com/pro/schedulicity"
   },
+  "Valorsic Studio": {
+    "cats": [
+      59
+    ],
+    "dom": {
+      "[data-valorsic-studio]": {
+        "exists": ""
+      }
+    },
+    "icon": "Valorsic Studio.png",
+    "website": "https://valorsic.studio"
+  },
   "Valuad": {
     "cats": [
       36
@@ -120,6 +132,27 @@
       "\\.valuecommerce\\.com"
     ],
     "website": "https://www.valuecommerce.co.jp"
+  },
+  "VanChat AI Agent": {
+    "cats": [
+      52
+    ],
+    "description": "VanChat is an AI shopping chatbot for Shopify; stores embed its widget from vanchat.app and expose vanchat_* globals.",
+    "dom": [
+      "#vanchat-root"
+    ],
+    "icon": "VanChat AI Agent.png",
+    "js": {
+      "vanchat_app_config": "",
+      "vanchat_api_url": ""
+    },
+    "scriptSrc": [
+      "vanchat"
+    ],
+    "website": "https://vanchat.io",
+    "xhr": [
+      "\\.vanchat\\.app"
+    ]
   },
   "Vanco Payment Solutions": {
     "cats": [
@@ -961,6 +994,34 @@
     ],
     "website": "https://www.vergic.com"
   },
+  "Verificado": {
+    "cats": [
+      90,
+      5
+    ],
+    "description": "Verificado is a SaaS platform for collecting, moderating and publishing verified product and seller reviews on ecommerce sites.",
+    "dom": [
+      "#verificadoAIwidget",
+      ".verificadoai-plp-rating",
+      "html[data-verificado]"
+    ],
+    "icon": "Verificado.svg",
+    "js": {
+      "VerificadoAI.version": "^(.+)$\\;version:\\1",
+      "verificadoAIKeyId": "",
+      "verificadoAIUriBaseCdn": ""
+    },
+    "pricing": [
+      "poa",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "app\\.verificado\\.ai/js/widget/onsite-feedback-widget\\.js",
+      "cdn-mz-gj-vai\\.verificado\\.ai/(?:js/)?widget/"
+    ],
+    "website": "https://verificado.ai"
+  },
   "Verifone 2Checkout": {
     "cats": [
       41
@@ -1144,6 +1205,80 @@
     },
     "saas": true,
     "website": "https://www.verseone.com"
+  },
+  "VertaFlow": {
+    "cats": [
+      5,
+      6,
+      32,
+      53,
+      108
+    ],
+    "description": "VertaFlow is a vertical CRM and commerce platform for small businesses, with client portals, payments, storefront widgets, online ordering, messaging, and industry-specific workflows.",
+    "dom": [
+      "script[src*=\"api.vertaflow.io/v1/pixel.js\"][data-site]"
+    ],
+    "html": [
+      "<script[^>]+src=[\"']https://api\\.vertaflow\\.io/v1/pixel\\.js[\"'][^>]*data-site=",
+      "window\\.__TENANT_CONFIG__=",
+      "Powered by VertaFlow"
+    ],
+    "icon": "VertaFlow.svg",
+    "pricing": [
+      "freemium",
+      "low",
+      "mid",
+      "recurring"
+    ],
+    "saas": true,
+    "scriptSrc": [
+      "api\\.vertaflow\\.io/v1/pixel\\.js"
+    ],
+    "website": "https://vertaflow.io"
+  },
+  "VertaFlow Analytics": {
+    "cats": [
+      10
+    ],
+    "description": "VertaFlow Analytics is a lightweight, cookie-free, first-party analytics pixel that tracks pageviews, clicks, scroll depth, and UTM campaigns, sending events to VertaFlow CRM.",
+    "icon": "VertaFlow.svg",
+    "scriptSrc": [
+      "vertaflow\\.io/v1/pixel\\.js"
+    ],
+    "website": "https://vertaflow.io"
+  },
+  "VertaFlow Booking": {
+    "cats": [
+      72
+    ],
+    "description": "VertaFlow Booking is an embeddable appointment-scheduling widget that syncs bookings to VertaFlow CRM.",
+    "icon": "VertaFlow.svg",
+    "scriptSrc": [
+      "vertaflow\\.io/v1/book\\.js"
+    ],
+    "website": "https://vertaflow.io"
+  },
+  "VertaFlow Chat": {
+    "cats": [
+      52
+    ],
+    "description": "VertaFlow Chat is a lightweight embeddable chat widget that routes messages to VertaFlow CRM tickets.",
+    "icon": "VertaFlow.svg",
+    "scriptSrc": [
+      "vertaflow\\.io/v1/chat\\.js"
+    ],
+    "website": "https://vertaflow.io"
+  },
+  "VertaFlow Forms": {
+    "cats": [
+      110
+    ],
+    "description": "VertaFlow Forms is an embeddable lead-capture form widget that routes submissions to VertaFlow CRM.",
+    "icon": "VertaFlow.svg",
+    "scriptSrc": [
+      "vertaflow\\.io/v1/form\\.js"
+    ],
+    "website": "https://vertaflow.io"
   },
   "Vertex": {
     "cats": [
@@ -1451,6 +1586,17 @@
       "Shopify"
     ],
     "website": "https://apps.shopify.com/videogreet-gift-messages"
+  },
+  "Videobot": {
+    "cats": [
+      52
+    ],
+    "icon": "Videobot.png",
+    "scripts": [
+      "video-bot-iframe\\.vercel\\.app/video-bot\\.js",
+      "videobot\\.com/embed/videobot\\.mjs"
+    ],
+    "website": "https://www.videobot.com"
   },
   "VideoJS": {
     "cats": [
@@ -2457,6 +2603,20 @@
     "oss": true,
     "website": "https://vkcom.github.io/VKUI"
   },
+  "VMware CloudHealth": {
+    "cats": [
+      19
+    ],
+    "description": "CloudHealth by VMware is a multi-cloud cost management and governance platform.",
+    "dns": {
+      "TXT": [
+        "^cloudhealth="
+      ]
+    },
+    "icon": "VMware.png",
+    "saas": true,
+    "website": "https://www.vmware.com"
+  },
   "Vnda": {
     "cats": [
       6
@@ -2983,7 +3143,7 @@
       "div[class*='Vue-Toastification__container']"
     ],
     "html": [
-      "<(?!svg)[^>]+\\sdata-v(?:ue)?-"
+      "<(?:[^s<>]|s[^v<>]|sv[^g<>])[^<>]*\\sdata-v(?:ue)?-|<(?:s|sv)\\sdata-v(?:ue)?-"
     ],
     "icon": "vue.svg",
     "js": {

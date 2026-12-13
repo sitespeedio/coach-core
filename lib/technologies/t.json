@@ -437,6 +437,17 @@
     ],
     "website": "https://taggbox.com/"
   },
+  "Taggrs.io": {
+    "cats": [
+      42
+    ],
+    "html": [
+      "<!-- Server Side Tracking by Taggrs\\.io",
+      "<!-- Server Side Tagging by Taggrs\\.io"
+    ],
+    "icon": "Taggrs.io.png",
+    "website": "https://taggrs.io"
+  },
   "Tagnology": {
     "cats": [
       32
@@ -1179,6 +1190,16 @@
     ],
     "website": "https://www.taurosmedia.com"
   },
+  "Tave": {
+    "cats": [
+      72
+    ],
+    "dom": [
+      "iframe[src*='tave.com']"
+    ],
+    "icon": "Tave.png",
+    "website": "https://tave.com"
+  },
   "Tawk.to": {
     "cats": [
       52
@@ -1288,6 +1309,16 @@
       "\\.teachablecdn\\.com"
     ],
     "website": "https://teachable.com"
+  },
+  "teachworks": {
+    "cats": [
+      72
+    ],
+    "dom": [
+      "[id='teachworks-booking-button']"
+    ],
+    "icon": "teachworks.png",
+    "website": "https://teachworks.com"
   },
   "Teads": {
     "cats": [
@@ -1485,6 +1516,11 @@
       45
     ],
     "description": "TeamViewer is a network and IT systems uptime monitoring service, formerly known as Monitis.",
+    "dns": {
+      "TXT": [
+        "teamviewer-sso-verification="
+      ]
+    },
     "icon": "TeamViewer.svg",
     "pricing": [
       "low",
@@ -1799,6 +1835,11 @@
       1
     ],
     "description": "Terminalfour is a digital engagement and web content management platform for higher education.",
+    "html": [
+      "<[^>]+terminalfour\\.net/",
+      "<[^>]+t4Edit-page",
+      "<[^>]+/terminalfour/page/(?:section|content|directEdit)"
+    ],
     "icon": "Terminalfour.svg",
     "meta": {
       "generator": "TERMINALFOUR"
@@ -2264,6 +2305,20 @@
       "the-dotcom-public-cdn\\.s3\\.amazonaws\\.com/"
     ],
     "website": "https://www.the.com"
+  },
+  "THEADX": {
+    "cats": [
+      36
+    ],
+    "description": "THEADX is a Turkish advertising network and ad exchange that serves ad tags and tracking pixels via theadx.com.",
+    "icon": "THEADX.png",
+    "scriptSrc": [
+      "app\\.theadx\\.com/"
+    ],
+    "website": "https://www.theadx.com",
+    "xhr": [
+      "\\.theadx\\.com"
+    ]
   },
   "Theasys": {
     "cats": [
@@ -2952,6 +3007,9 @@
       "<div[^>]+class=[\"']themify_builder_*"
     ],
     "icon": "themify-builder.png",
+    "requires": [
+      "WordPress"
+    ],
     "website": "https://themify.me/builder"
   },
   "Themonic Iconic One": {
@@ -3062,6 +3120,9 @@
     ],
     "description": "Thimatic is a Shopify app for product reviews.",
     "icon": "Thimatic.svg",
+    "implies": [
+      "Shopify"
+    ],
     "pricing": [
       "low",
       "recurring"
@@ -3386,6 +3447,16 @@
       "three(?:\\.min)?\\.js"
     ],
     "website": "https://threejs.org"
+  },
+  "Threedium": {
+    "cats": [
+      105
+    ],
+    "icon": "Threedium.png",
+    "scripts": [
+      "unlimited3d\\.com"
+    ],
+    "website": "https://threedium.co.uk"
   },
   "Threekit": {
     "cats": [
@@ -4063,6 +4134,9 @@
       "div[class*='timesact_powered_by']"
     ],
     "icon": "Timesact.svg",
+    "implies": [
+      "Shopify"
+    ],
     "js": {
       "timesactScriptNew": ""
     },
@@ -4209,7 +4283,7 @@
     ],
     "saas": true,
     "scriptSrc": [
-      "\\.tinybird.co/js/index\\.js"
+      "\\.tinybird\\.co/js/index\\.js"
     ],
     "website": "https://www.tinybird.co/"
   },
@@ -4453,6 +4527,17 @@
     },
     "oss": true,
     "website": "https://github.com/CodeSeven/toastr"
+  },
+  "ToberHost": {
+    "cats": [
+      88
+    ],
+    "description": "ToberHost is an Indonesian web hosting and website development provider.",
+    "headers": {
+      "X-Powered-By": "ToberHost"
+    },
+    "icon": "ToberHost.svg",
+    "website": "https://toberhost.com"
   },
   "Tockify": {
     "cats": [
@@ -5287,6 +5372,16 @@
     "saas": true,
     "website": "https://www.traek.io"
   },
+  "Traffective": {
+    "cats": [
+      36
+    ],
+    "icon": "Traffective.png",
+    "js": {
+      "traffectiveLib": ""
+    },
+    "website": "https://www.traffective.com"
+  },
   "TrafficGuard": {
     "cats": [
       36
@@ -5324,6 +5419,17 @@
       "\\.tsyndicate\\.com/"
     ],
     "website": "https://trafficstars.com"
+  },
+  "Trafft": {
+    "cats": [
+      72
+    ],
+    "dom": [
+      "iframe[src*='.trafft.com']",
+      "a[href*='.trafft.com']"
+    ],
+    "icon": "Trafft.png",
+    "website": "https://trafft.com"
   },
   "Trak": {
     "cats": [
@@ -5414,7 +5520,6 @@
     "cats": [
       12
     ],
-    "cpe": "cpe:2.3:a:transifex:transifex:*:*:*:*:*:*:*:*",
     "description": "Transifex is a cloud-based platform for managing the translation and localization of digital content.",
     "icon": "transifex.svg",
     "js": {
@@ -6144,6 +6249,30 @@
     ],
     "website": "https://www.trustedshops.co.uk"
   },
+  "TrustedSite": {
+    "cats": [
+      16
+    ],
+    "cookies": {
+      "trustedsite_visit": "",
+      "trustedsite_tm_float_seen": ""
+    },
+    "description": "TrustedSite (formerly McAfee SECURE) is a website security certification and trustmark service that displays trust seals on certified sites.",
+    "icon": "TrustedSite.png",
+    "js": {
+      "TrustedSite": "",
+      "TrustedSiteInline": ""
+    },
+    "scriptSrc": [
+      "cdn\\.ywxi\\.net/",
+      "cdn\\.trustedsite\\.com/"
+    ],
+    "website": "https://www.trustedsite.com",
+    "xhr": [
+      "\\.ywxi\\.net",
+      "[/.]trustedsite\\.com"
+    ]
+  },
   "Trustify": {
     "cats": [
       90
@@ -6343,6 +6472,19 @@
       "ci-mpsnare\\.iovation\\.com"
     ],
     "website": "https://www.transunion.com/solution/truvalidate"
+  },
+  "truvid": {
+    "cats": [
+      36
+    ],
+    "icon": "truvid.png",
+    "js": {
+      "trvpbjsChunk": ""
+    },
+    "scripts": [
+      "trvdp\\.com"
+    ],
+    "website": "https://www.truvid.com"
   },
   "TryNow": {
     "cats": [
@@ -6558,6 +6700,19 @@
     ],
     "website": "https://turfjs.org/"
   },
+  "Turhost": {
+    "cats": [
+      88
+    ],
+    "description": "Turhost is a Turkish hosting provider; hosted domains use turhost.com nameservers.",
+    "dns": {
+      "NS": [
+        "\\.turhost\\.com"
+      ]
+    },
+    "icon": "Turhost.png",
+    "website": "https://www.turhost.com"
+  },
   "TuriTop": {
     "cats": [
       104
@@ -6595,6 +6750,17 @@
     ],
     "saas": true,
     "website": "https://tutorlms.com"
+  },
+  "Tutorbird": {
+    "cats": [
+      72
+    ],
+    "dom": [
+      "iframe[src*='.tutorbird.com']",
+      "a[href*='.tutorbird.com']"
+    ],
+    "icon": "Tutorbird.png",
+    "website": "https://tutorbird.com"
   },
   "TutorCruncher": {
     "cats": [
@@ -6846,6 +7012,9 @@
       }
     },
     "icon": "WordPress.svg",
+    "requires": [
+      "WordPress"
+    ],
     "scriptSrc": [
       "/wp-content/themes/twentytwentyfive/"
     ],
@@ -6862,6 +7031,9 @@
       }
     },
     "icon": "WordPress.svg",
+    "requires": [
+      "WordPress"
+    ],
     "scriptSrc": [
       "/wp-content/themes/twentytwentyfour/"
     ],
@@ -7052,6 +7224,20 @@
     },
     "icon": "Twilight CMS.png",
     "website": "https://www.twilightcms.com"
+  },
+  "Twilio": {
+    "cats": [
+      47
+    ],
+    "description": "Twilio is a cloud communications platform providing SMS, voice, email and messaging APIs.",
+    "dns": {
+      "TXT": [
+        "twilio-domain-verification="
+      ]
+    },
+    "icon": "Twilio.svg",
+    "saas": true,
+    "website": "https://www.twilio.com"
   },
   "Twilio Authy": {
     "cats": [
@@ -7268,7 +7454,7 @@
       "generator": "Typecho( [\\d.]+)?\\;version:\\1"
     },
     "url": [
-      "/admin/login\\.php?referer=http%3A%2F%2F"
+      "/admin/login\\.php\\?referer=https?%3A%2F%2F"
     ],
     "website": "https://typecho.org/"
   },

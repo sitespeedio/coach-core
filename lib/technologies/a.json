@@ -204,6 +204,20 @@
     "saas": true,
     "website": "https://abicart.com/"
   },
+  "Abla": {
+    "cats": [
+      10
+    ],
+    "description": "Abla is a French privacy-friendly, cookieless web analytics service.",
+    "icon": "Abla.png",
+    "scriptSrc": [
+      "s\\.abla\\.io/abla\\.js"
+    ],
+    "website": "https://abla.io",
+    "xhr": [
+      "\\.abla\\.io"
+    ]
+  },
   "Able CDP": {
     "cats": [
       97
@@ -465,6 +479,9 @@
     ],
     "description": "AccessiWay is a solution focused on digital accessibility and compliance for organizations seeking to meet established standards.",
     "icon": "AccessiWay.svg",
+    "js": {
+      "accessWidget.config.footerHtml": ""
+    },
     "pricing": [
       "poa"
     ],
@@ -1014,6 +1031,16 @@
     ],
     "website": "https://www.activengage.com"
   },
+  "ACTV8": {
+    "cats": [
+      36
+    ],
+    "icon": "ACTV8.svg",
+    "js": {
+      "a8MpParams": ""
+    },
+    "website": "https://www.actv8me.com/"
+  },
   "Acuity Scheduling": {
     "cats": [
       72
@@ -1092,6 +1119,20 @@
       "\\.adlightning\\.com"
     ],
     "website": "https://www.adlightning.com"
+  },
+  "Ad-Shield": {
+    "cats": [
+      36
+    ],
+    "description": "Ad-Shield is an adblock-recovery layer; publisher pages load its loader from html-load.com and talk to content-loader.com.",
+    "icon": "Ad-Shield.png",
+    "scriptSrc": [
+      "[/.](?:html-load|content-loader)\\.com/"
+    ],
+    "website": "https://www.ad-shield.io",
+    "xhr": [
+      "(?:^|\\.)(?:html-load|content-loader|error-report)\\.com$"
+    ]
   },
   "Ada": {
     "cats": [
@@ -1367,6 +1408,16 @@
     ],
     "website": "https://co.addi.com/"
   },
+  "Addingwell SST": {
+    "cats": [
+      42
+    ],
+    "html": [
+      "\\.js\\?aw='.*?\\+.*?dl;"
+    ],
+    "icon": "Addingwell SST.png",
+    "website": "https://www.addingwell.com"
+  },
   "Addsearch": {
     "cats": [
       29
@@ -1578,6 +1629,25 @@
     ],
     "website": "https://www.adglare.com"
   },
+  "AdGrid": {
+    "cats": [
+      36
+    ],
+    "description": "AdGrid is a header-bidding and ad management platform that helps publishers monetize their inventory.",
+    "icon": "AdGrid.png",
+    "js": {
+      "adgridConfig": "",
+      "adgridFqdn": "",
+      "adgridDomainId": ""
+    },
+    "scriptSrc": [
+      "console\\.adgrid\\.io/"
+    ],
+    "website": "https://www.adgrid.io",
+    "xhr": [
+      "\\.adgrid\\.io"
+    ]
+  },
   "Adimo": {
     "cats": [
       6
@@ -1669,6 +1739,20 @@
       "\\.adlooxtracking\\.com/"
     ],
     "website": "https://www.adloox.com"
+  },
+  "Admatic": {
+    "cats": [
+      36
+    ],
+    "description": "Admatic is a Turkish advertising and supply-side platform (SSP) that serves ads via header bidding and programmatic exchanges.",
+    "icon": "Admatic.png",
+    "scriptSrc": [
+      "\\.admatic\\.com\\.tr/"
+    ],
+    "website": "https://www.admatic.com.tr",
+    "xhr": [
+      "\\.admatic\\.(?:com\\.tr|de|io)"
+    ]
   },
   "AdminBuy": {
     "cats": [
@@ -1836,6 +1920,16 @@
     ],
     "website": "https://adnegah.net"
   },
+  "Adnuntius": {
+    "cats": [
+      36
+    ],
+    "icon": "Adnuntius.png",
+    "scripts": [
+      "cdn\\.adnuntius\\.com/adn\\.js"
+    ],
+    "website": "https://adnuntius.com"
+  },
   "Adnymics": {
     "cats": [
       76
@@ -1850,6 +1944,20 @@
       "trac\\.adnymics\\.com"
     ],
     "website": "https://adnymics.com"
+  },
+  "Adobe": {
+    "cats": [
+      19
+    ],
+    "description": "Adobe enterprise domain claim, used by the Adobe Admin Console to verify ownership of a domain for Adobe identity management.",
+    "dns": {
+      "TXT": [
+        "adobe-idp-site-verification="
+      ]
+    },
+    "icon": "Adobe.svg",
+    "saas": true,
+    "website": "https://www.adobe.com"
   },
   "Adobe Analytics": {
     "cats": [
@@ -1958,6 +2066,16 @@
     "icon": "Adobe Experience Platform.svg",
     "saas": true,
     "website": "https://business.adobe.com/uk/products/experience-manager/scene7-login.html"
+  },
+  "Adobe Edge Web Fonts": {
+    "cats": [
+      17
+    ],
+    "icon": "Adobe Edge Web Fonts.png",
+    "scriptSrc": [
+      "use\\.edgefonts\\.net"
+    ],
+    "website": "https://edgewebfonts.adobe.com"
   },
   "Adobe Experience Manager": {
     "cats": [
@@ -2458,6 +2576,25 @@
     ],
     "website": "https://www.advancedcustomfields.com"
   },
+  "Adventive": {
+    "cats": [
+      36
+    ],
+    "description": "Adventive is an ad-serving and rich-media advertising platform; its ad tags are served from ads.adventive.com.",
+    "dom": [
+      "script[src*=\"ads.adventive.com/\"]",
+      "img[src*=\"ads.adventive.com/\"]",
+      "iframe[src*=\"ads.adventive.com/\"]"
+    ],
+    "icon": "Adventive.png",
+    "scriptSrc": [
+      "ads\\.adventive\\.com/"
+    ],
+    "website": "https://adventive.com",
+    "xhr": [
+      "ads\\.adventive\\.com"
+    ]
+  },
   "Advert Stream": {
     "cats": [
       36
@@ -2508,6 +2645,45 @@
       "\\.advin\\.cz/"
     ],
     "website": "https://www.advin.cz"
+  },
+  "Advisible": {
+    "cats": [
+      36
+    ],
+    "icon": "Advisible.png",
+    "scripts": [
+      "//cdn\\.advisible\\.com"
+    ],
+    "website": "https://www.advisible.com"
+  },
+  "Adwos CMS": {
+    "cats": [
+      1,
+      6
+    ],
+    "description": "Adwos CMS is a turnkey CMS for classified ads, marketplaces and rental services. Go 1.24 backend + Next.js 16 frontend, PostgreSQL 16, Redis. Self-hosted, one-time license per domain.",
+    "icon": "Adwos CMS.svg",
+    "website": "https://adwos.org",
+    "saas": false,
+    "oss": false,
+    "pricing": [
+      "onetime",
+      "low"
+    ],
+    "meta": {
+      "generator": "^Adwos CMS",
+      "application-name": "^Adwos CMS$"
+    },
+    "html": [
+      "<meta[^>]+property=\"og:site_name\"[^>]+content=\"Adwos CMS\"",
+      "<meta[^>]+name=\"adwos:powered-by\""
+    ],
+    "implies": [
+      "Next.js",
+      "Go",
+      "PostgreSQL",
+      "Redis"
+    ]
   },
   "Adyen": {
     "cats": [
@@ -3048,6 +3224,17 @@
     "saas": true,
     "website": "https://www.aidbase.ai"
   },
+  "AIDEM Technologies": {
+    "cats": [
+      36
+    ],
+    "icon": "AIDEM Technologies.png",
+    "scripts": [
+      "//zero\\.aidemsrv\\.com/dist/prebid\\.js",
+      "stream\\.aidemsrv\\.com/lib/stream\\.js"
+    ],
+    "website": "https://www.aidem.com/"
+  },
   "Aiden": {
     "cats": [
       108
@@ -3321,6 +3508,11 @@
     "dom": [
       "iframe[scr*='//airtable.com/'], a[href*='//airtable.com/'][target='_blank']"
     ],
+    "dns": {
+      "TXT": [
+        "airtable-verification="
+      ]
+    },
     "icon": "Airtable.svg",
     "pricing": [
       "freemium",
@@ -3487,10 +3679,6 @@
       62
     ],
     "description": "Akamai Connected Cloud is a distributed cloud platform that combines core compute, edge services, and security to run applications at global scale.",
-    "headers": {
-      "server": "^volt-adc$",
-      "x-volterra-location": ""
-    },
     "icon": "Akamai.svg",
     "implies": [
       "Akamai"
@@ -3933,6 +4121,9 @@
     ],
     "description": "Ali reviews is a shopify app to collect reviews from customers.",
     "icon": "Alireviews.svg",
+    "implies": [
+      "Shopify"
+    ],
     "js": {
       "alireviews_tags": ""
     },
@@ -4441,6 +4632,17 @@
     ],
     "website": "https://alternc.com"
   },
+  "Altervista Platform": {
+    "cats": [
+      11,
+      88
+    ],
+    "html": [
+      "<a href=\"http://www.altervista.org\">Altervista</a>"
+    ],
+    "icon": "Altervista Platform.png",
+    "website": "https://altervista.com"
+  },
   "Altis": {
     "cats": [
       1
@@ -4789,6 +4991,22 @@
       "payments\\.amazon\\.com"
     ]
   },
+  "Amazon Route 53": {
+    "cats": [
+      88
+    ],
+    "description": "Amazon Route 53 is AWS's authoritative DNS service; domains using it are served by awsdns nameservers.",
+    "dns": {
+      "NS": [
+        "\\.awsdns-\\d+\\."
+      ],
+      "SOA": [
+        "\\.awsdns-\\d+\\."
+      ]
+    },
+    "icon": "Amazon Web Services.svg",
+    "website": "https://aws.amazon.com/route53/"
+  },
   "Amazon S3": {
     "cats": [
       31
@@ -4817,7 +5035,8 @@
     "description": "Amazon Simple Email Service (SES) is an email service that enables developers to send mail from within any application.",
     "dns": {
       "TXT": [
-        "amazonses\\.com"
+        "amazonses\\.com",
+        "^amazonses:"
       ]
     },
     "icon": "Amazon SES.svg",
@@ -5427,7 +5646,7 @@
     "cats": [
       12
     ],
-    "cpe": "cpe:2.3:a:angularjs:angular:*:*:*:*:*:*:*:*",
+    "cpe": "cpe:2.3:a:angular:angular:*:*:*:*:*:*:*:*",
     "description": "Angular is a TypeScript-based open-source web application framework led by the Angular Team at Google.",
     "dom": {
       "[ng-version]": {
@@ -5485,6 +5704,22 @@
       "/([\\d.rc-]+)?/angular-material(?:\\.min)?\\.js\\;version:\\1"
     ],
     "website": "https://material.angularjs.org"
+  },
+  "Angular Notitia": {
+    "cats": [
+      59,
+      66
+    ],
+    "description": "Easy, flexible toast notification library for Angular applications.",
+    "icon": "AngularNotitia.svg",
+    "oss": true,
+    "website": "https://ngx-notitia.vercel.app",
+    "js": {
+      "ngxNotitia": "(.+)\\;version:\\1"
+    },
+    "implies": [
+      "Angular"
+    ]
   },
   "AngularDart": {
     "cats": [
@@ -5850,6 +6085,24 @@
       "https.+\\.imodules\\.com/s/"
     ],
     "website": "https://www.anthology.com/products/lifecycle-engagement/alumni-and-advancement/anthology-encompass"
+  },
+  "Anthropic": {
+    "cats": [
+      112
+    ],
+    "description": "Anthropic is an AI safety company that develops Claude, a family of large language models, and provides an API for building AI-powered applications. The anthropic-domain-verification TXT record confirms domain ownership for Anthropic services.",
+    "dns": {
+      "TXT": [
+        "anthropic-domain-verification"
+      ]
+    },
+    "icon": "Anthropic.svg",
+    "pricing": [
+      "payg",
+      "freemium"
+    ],
+    "saas": true,
+    "website": "https://www.anthropic.com"
   },
   "AntiBot.Cloud": {
     "cats": [
@@ -7543,6 +7796,23 @@
     "oss": true,
     "website": "https://artplayer.org"
   },
+  "ArtsAI": {
+    "cats": [
+      36
+    ],
+    "description": "ArtsAI is an AI-driven advertising attribution and measurement platform that tracks campaign performance via its arttrk.com pixel.",
+    "dom": [
+      "img[src*=\"arttrk.com/pixel\"]"
+    ],
+    "html": [
+      "arttrk\\.com/pixel"
+    ],
+    "icon": "ArtsAI.png",
+    "website": "https://artsai.com",
+    "xhr": [
+      "arttrk\\.com"
+    ]
+  },
   "Aruba.it": {
     "cats": [
       88,
@@ -8359,6 +8629,21 @@
     ],
     "website": "https://www.atlassian.com/software/bitbucket/overview/"
   },
+  "Atlassian Cloud": {
+    "cats": [
+      47
+    ],
+    "description": "Atlassian Cloud is the hosted platform behind Atlassian products such as Jira, Confluence and Bitbucket.",
+    "dns": {
+      "TXT": [
+        "atlassian-domain-verification=",
+        "atlassian-sending-domain-verification="
+      ]
+    },
+    "icon": "Atlassian.svg",
+    "saas": true,
+    "website": "https://www.atlassian.com"
+  },
   "Atlassian Confluence": {
     "cats": [
       8
@@ -8596,6 +8881,16 @@
     ],
     "website": "https://www.webmandesign.eu/portfolio/auberge-wordpress-theme/"
   },
+  "audienzz": {
+    "cats": [
+      1
+    ],
+    "icon": "audienzz.png",
+    "js": {
+      "audienzz": ""
+    },
+    "website": "https://audienzz.ch"
+  },
   "AudioEye": {
     "cats": [
       68
@@ -8629,6 +8924,23 @@
     ],
     "icon": "Audiohook.svg",
     "website": "https://www.audiohook.com"
+  },
+  "Audion": {
+    "cats": [
+      36
+    ],
+    "description": "Audion is a digital audio advertising company; its Audion360 podcast player is embedded on publisher pages and loads from 360.audion.fm.",
+    "dom": [
+      "#audion360-podcast-player-init, .audion-reader"
+    ],
+    "icon": "Audion.png",
+    "scriptSrc": [
+      "\\.360\\.audion\\.fm/"
+    ],
+    "website": "https://www.audion.fm",
+    "xhr": [
+      "\\.audion\\.fm"
+    ]
   },
   "Auglio": {
     "cats": [
@@ -8814,6 +9126,10 @@
     "headers": {
       "Content-Security-Policy": "\\.authorize\\.net\\s"
     },
+    "html": [
+      "authorizenet\\\\?/directpost_payment",
+      "js\\.authorize\\.net"
+    ],
     "icon": "authorize.net.svg",
     "js": {
       "config.authorizenet_public_client_key": ""
@@ -8918,6 +9234,20 @@
       "static\\.autoconf\\.com"
     ],
     "website": "https://autoconf.com.br"
+  },
+  "Autodesk": {
+    "cats": [
+      19
+    ],
+    "description": "Autodesk provides design, engineering and construction software.",
+    "dns": {
+      "TXT": [
+        "autodesk-domain-verification="
+      ]
+    },
+    "icon": "Autodesk.svg",
+    "saas": true,
+    "website": "https://www.autodesk.com"
   },
   "Autoketing": {
     "cats": [
@@ -9344,6 +9674,19 @@
     ],
     "saas": true,
     "website": "https://www.avanser.com"
+  },
+  "AvantisVideo": {
+    "cats": [
+      36
+    ],
+    "icon": "AvantisVideo.png",
+    "js": {
+      "avantisJS": ""
+    },
+    "scripts": [
+      "//cdn\\.avantisvideo\\.com"
+    ],
+    "website": "https://www.avantisvideo.com"
   },
   "Avasam": {
     "cats": [

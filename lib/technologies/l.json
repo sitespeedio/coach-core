@@ -1274,6 +1274,23 @@
     ],
     "website": "https://www.legalmonster.com"
   },
+  "Lemmy": {
+    "cats": [
+      2
+    ],
+    "cpe": "cpe:2.3:a:join-lemmy:lemmy:*:*:*:*:*:*:*:*",
+    "description": "Lemmy is a free, open-source link aggregator and discussion platform that federates with other servers over ActivityPub.",
+    "dom": [
+      "a.nav-link[href='https://join-lemmy.org/donate']"
+    ],
+    "icon": "Lemmy.svg",
+    "js": {
+      "isoData.lemmy_external_host": "",
+      "isoData.site_res.version": "^([\\d.]+)\\;version:\\1"
+    },
+    "oss": true,
+    "website": "https://join-lemmy.org"
+  },
   "Lemon Squeezy": {
     "cats": [
       41
@@ -1452,6 +1469,19 @@
       "letro\\.jp/tags"
     ],
     "website": "https://service.aainc.co.jp/product/letro/"
+  },
+  "LetsHost": {
+    "cats": [
+      88
+    ],
+    "description": "LetsHost is an Irish hosting provider; hosted domains use dnsireland.com/.ie nameservers.",
+    "dns": {
+      "NS": [
+        "dnsireland\\.(?:com|ie)"
+      ]
+    },
+    "icon": "LetsHost.png",
+    "website": "https://letshost.ie"
   },
   "Levar": {
     "cats": [
@@ -1729,6 +1759,9 @@
       "freemium",
       "low",
       "recurring"
+    ],
+    "requires": [
+      "WordPress"
     ],
     "saas": true,
     "scriptSrc": [
@@ -2144,6 +2177,11 @@
       53
     ],
     "description": "Linear is a platform for collecting payments and managing business operations, offering sales and marketing tools for real estate agents, extending beyond a traditional brokerage system.",
+    "dns": {
+      "TXT": [
+        "linear-domain-verification="
+      ]
+    },
     "icon": "Linear.svg",
     "js": {
       "linearFrontend": ""
@@ -2911,6 +2949,20 @@
     ],
     "website": "https://www.liveperson.com"
   },
+  "LiveRamp": {
+    "cats": [
+      97
+    ],
+    "description": "LiveRamp is an identity resolution and data collaboration platform.",
+    "dns": {
+      "TXT": [
+        "liveramp-site-verification="
+      ]
+    },
+    "icon": "LiveRamp.svg",
+    "saas": true,
+    "website": "https://liveramp.com"
+  },
   "LiveRamp DPM": {
     "cats": [
       36
@@ -3409,6 +3461,21 @@
     ],
     "website": "https://www.logaholic.com"
   },
+  "LogaTech": {
+    "cats": [
+      1,
+      51
+    ],
+    "description": "LogaTech is a web development company offering a platform used to build and manage multi-tenant CMS, CRM and e-commerce websites.",
+    "headers": {
+      "X-Powered-By": "^LogaTech$"
+    },
+    "icon": "LogaTech.png",
+    "meta": {
+      "generator": "^LogaTech$"
+    },
+    "website": "https://logatech.net"
+  },
   "Loggly": {
     "cats": [
       10
@@ -3502,6 +3569,20 @@
     ],
     "saas": true,
     "website": "https://www.loglib.io"
+  },
+  "LogMeIn": {
+    "cats": [
+      46
+    ],
+    "description": "LogMeIn (now part of GoTo) provides remote access, remote support, and identity and collaboration software for individuals and businesses.",
+    "dns": {
+      "TXT": [
+        "logmein-verification-code="
+      ]
+    },
+    "icon": "LogMeIn.svg",
+    "saas": true,
+    "website": "https://www.logmein.com"
   },
   "LogoiX": {
     "cats": [
@@ -3699,7 +3780,8 @@
     ],
     "dns": {
       "TXT": [
-        "loom-verification"
+        "loom-verification",
+        "loom-site-verification="
       ]
     },
     "icon": "Loom.svg",
@@ -3711,7 +3793,7 @@
     "saas": true,
     "website": "https://www.loom.com",
     "xhr": [
-      "loom\\.com/api",
+      "(?:^|\\.)loom\\.com$",
       "luna\\.loom\\.com"
     ]
   },
@@ -3883,6 +3965,20 @@
     "saas": true,
     "website": "https://www.loqate.com"
   },
+  "Lotame": {
+    "cats": [
+      97,
+      36
+    ],
+    "description": "Lotame is a data management platform (DMP) providing audience data collection, segmentation and identity solutions via its Crowd Control tag.",
+    "scriptSrc": [
+      "\\.crwdcntrl\\.net/"
+    ],
+    "website": "https://www.lotame.com",
+    "xhr": [
+      "\\.crwdcntrl\\.net"
+    ]
+  },
   "LotLinx": {
     "cats": [
       32
@@ -3935,12 +4031,18 @@
   },
   "Lovable": {
     "cats": [
-      51
+      51,
+      112
     ],
     "cookies": {
       "lovable-preview-mode": ""
     },
     "description": "Lovable is an AI-powered collaborative page builder for generating UI components, projects, and templates in real time.",
+    "dns": {
+      "TXT": [
+        "lovable_verification="
+      ]
+    },
     "dom": {
       "link[href*='/lovable-uploads/']": {
         "exists": ""
@@ -3963,6 +4065,30 @@
       "\\.lovable\\.app/"
     ],
     "website": "https://lovable.dev"
+  },
+  "LovedByAI": {
+    "cats": [
+      54,
+      87
+    ],
+    "description": "LovedByAI is a WordPress plugin for AI search optimisation (generative engine optimisation) that adds structured data and tracks referral traffic from AI assistants.",
+    "dom": [
+      "script#geoguru-llm-tracking-js-before",
+      "script#geoguru-llm-tracking-js-after",
+      "style#geoguru-llm-link-styles-inline-css"
+    ],
+    "icon": "LovedByAI.png",
+    "js": {
+      "geoguru_llm_tracking.proxyUrl": "/wp-json/geoguru/v1/llm-source-event"
+    },
+    "probe": {
+      "/wp-json/geoguru/v1/reachability": "\"plugin\":\"geoguru\".*\"plugin_version\":\"([\\d.]+)\"\\;version:\\1"
+    },
+    "requires": [
+      "WordPress"
+    ],
+    "saas": true,
+    "website": "https://www.lovedby.ai"
   },
   "Lovi": {
     "cats": [
