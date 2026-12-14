@@ -1,5 +1,10 @@
 # CHANGELOG - coach-core
 
+## 9.4.1 - 2026-12-14
+### Fixed
+* The referrer policy advice now accepts a `Referrer-Policy` response header. Before, it only looked for a `<meta name="referrer">` tag in the document, so a page that sent the header, which is the better way, got 0 and the advice to add a policy it already had. With a HAR, the header now gives full score. Without the header or a HAR, the advice checks the meta tag as before [#194](https://github.com/sitespeedio/coach-core/pull/194).
+* The Content-Security-Policy advice now scores `'unsafe-inline'` for scripts and for styles separately. Before, `'unsafe-inline'` anywhere in the policy, also only in `style-src`, cost 40 points and the advice said that inline scripts can run. Inline scripts are the XSS risk and still cost 40. Inline styles are a smaller risk (injected CSS can change or read parts of the page) and now cost 10, with their own advice. A directive without its own value is checked through `default-src`. A policy that allows both now loses 50 points instead of 40 [#194](https://github.com/sitespeedio/coach-core/pull/194).
+
 ## 9.4.0 - 2026-12-13
 ### Added
 * A new best practice rule finds a page that tells search engines to not index it, with `noindex` (or `none`) in a robots meta tag or an `X-Robots-Tag` header. That is right for pages such as a login, but a `noindex` that comes from a test server to production hides the page, or the whole site, from search, and nothing else in a test shows it. The meta tag is checked in every browser, the header when there is a HAR [#191](https://github.com/sitespeedio/coach-core/pull/191).
