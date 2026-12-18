@@ -236,6 +236,18 @@ for (const browser of BROWSERS) {
       t.is(result.score, 0);
     }
   );
+
+  test.serial(
+    `Best practice / browser: ${browser} / A fixed viewport width tells the width and how to ignore it`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners
+        .get(browser)
+        .run('viewport.js', 'viewportFixedWidth.html');
+      t.is(result.score, 50);
+      t.true(result.advice.includes('fixed width of 1120 px'));
+    }
+  );
 }
 
 // Firefox does not support the Layout Instability API
