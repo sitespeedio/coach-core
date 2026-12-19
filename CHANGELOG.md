@@ -1,5 +1,10 @@
 # CHANGELOG - coach-core
 
+## 9.4.2 - 2026-12-19
+### Fixed
+* The viewport advice no longer says that the browser may use a desktop-width fallback for a page with a fixed viewport width, such as `width=1120` on desktop Wikipedia. The browser uses the width that the page asks for. The advice now gives the width and what it does on a phone, and says that you can ignore it if phones get another page. The score is the same [#195](https://github.com/sitespeedio/coach-core/pull/195).
+* The advice texts use the right singular and plural forms. A page with one uncached request got "1 request that are missing a cache time", and a count of 0 gave "0 request". The same fix is in the advice for short cache times, uncompressed requests, requests per domain and third party requests, which also said "requests" after any count [#196](https://github.com/sitespeedio/coach-core/pull/196) and [#197](https://github.com/sitespeedio/coach-core/pull/197).
+
 ## 9.4.1 - 2026-12-14
 ### Fixed
 * The referrer policy advice now accepts a `Referrer-Policy` response header. Before, it only looked for a `<meta name="referrer">` tag in the document, so a page that sent the header, which is the better way, got 0 and the advice to add a policy it already had. With a HAR, the header now gives full score. Without the header or a HAR, the advice checks the meta tag as before [#194](https://github.com/sitespeedio/coach-core/pull/194).
