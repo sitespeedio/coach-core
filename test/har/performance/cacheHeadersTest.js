@@ -1,15 +1,37 @@
 import test from 'ava';
 import har from '../../help/har.js';
+import cacheHeaders from '../../../lib/har/performance/cacheHeaders.js';
 
 test('Use cache headers / We should be able to know if we have failing cache headers', async (t) => {
   const result = await har.firstAdviceForTestFile('cacheHeaders.har');
   t.is(result.performance.adviceList.cacheHeaders.score, 0);
   // massive
-  t.is(result.performance.adviceList.cacheHeaders.offending.length, 45);
+  t.is(result.performance.adviceList.cacheHeaders.offending.length, 41);
 });
 
 test('Use cache headers / We should be able to know if we the cache headers are OK', async (t) => {
   const result = await har.firstAdviceForTestFile('cacheHeaders2.har');
   t.is(result.performance.adviceList.cacheHeaders.score, 100);
   t.is(result.performance.adviceList.cacheHeaders.offending.length, 0);
+});
+
+test('Use cache headers / Redirects are skipped and the size is never NaN', (t) => {
+  const asset = (url, status, transferSize) => ({
+    url,
+    status,
+    transferSize,
+    expires: 0,
+    method: 'GET'
+  });
+  const result = cacheHeaders.processPage({
+    finalUrl: 'https://www.example.com/',
+    assets: [
+      asset('http://example.com/', 307, -108),
+      asset('https://example.com/', 301, -1),
+      asset('https://www.example.com/', 200, 5000),
+      asset('https://www.example.com/a.js', 200, 2000)
+    ]
+  });
+  t.deepEqual(result.offending, ['https://www.example.com/a.js']);
+  t.regex(result.advice, /It will save 2 kB the next access/);
 });
