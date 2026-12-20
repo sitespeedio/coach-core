@@ -138,3 +138,33 @@ test('Modern image formats / tracking pixels are not flagged', async (t) => {
   t.is(advice.score, 100);
   t.false(advice.offending.some((url) => url.includes('pixel.gif')));
 });
+
+test('Modern image formats / skips favicons and touch icons', async (t) => {
+  const clone = withImageContentType(await cloneFixture(), 'image/png');
+  const icons = [
+    'https://www.example.com/favicon-32x32.png',
+    'https://www.example.com/apple-touch-icon.png',
+    'https://www.example.com/img/ico/site-144.png',
+    'https://www.example.com/icon.ico?v=2'
+  ];
+  let index = 0;
+  for (const entry of clone.log.entries) {
+    const header = entry.response.headers.find(
+      (h) => h.name.toLowerCase() === 'content-type'
+    );
+    if (header && header.value.startsWith('image/')) {
+      entry.request.url =
+        index < icons.length
+          ? icons[index]
+          : 'https://www.example.com/photo-' + index + '.png';
+      index++;
+    }
+  }
+  t.true(index > icons.length, 'the fixture should contain enough images');
+  const advice = (await har.firstAdviceForHar(clone)).performance.adviceList
+    .modernImageFormats;
+  t.true(advice.offending.length > 0);
+  for (const icon of icons) {
+    t.false(advice.offending.includes(icon));
+  }
+});
