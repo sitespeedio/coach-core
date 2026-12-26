@@ -28,7 +28,7 @@ for (const browser of BROWSERS) {
     async (t) => {
       t.timeout(60_000);
       const result = await runners.get(browser).run('pageTitle.js');
-      t.is(result.score, 50);
+      t.is(result.score, 90);
     }
   );
 
