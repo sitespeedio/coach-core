@@ -1,5 +1,11 @@
 # CHANGELOG - coach-core
 
+## 9.4.3 - 2026-12-26
+### Fixed
+* The long task advice now tells long tasks before the first contentful paint from the ones after it. Before, every long task was described as a task that locks the page so the user cannot interact, and cost 20 points. Before the first paint there is nothing to interact with: those tasks make the page stay blank longer, and the first contentful paint advice already scores that delay. A page with heavy work before the first paint got a low score and advice that said the total blocking time was 0 ms. A long task before the first contentful paint now costs 10 points and has its own advice. A task that starts exactly at the first contentful paint is now counted in the total blocking time [#200](https://github.com/sitespeedio/coach-core/pull/200).
+* The cache advice no longer counts redirects, such as the redirects before the page and Chrome's internal HSTS redirect, as requests without a cache time. A redirect has no content to cache, and its negative size in the HAR gave the advice "It will save NaN undefined the next access" and a lower score [#198](https://github.com/sitespeedio/coach-core/pull/198).
+* The modern image formats advice no longer asks you to convert favicons and touch icons to AVIF or WebP. Icons must stay ICO, PNG or SVG: Safari shows no AVIF or WebP favicon, and iOS needs a PNG touch icon. The advice skips the usual icon paths, because the HAR cannot tell an icon from an image in every browser [#199](https://github.com/sitespeedio/coach-core/pull/199).
+
 ## 9.4.2 - 2026-12-19
 ### Fixed
 * The viewport advice no longer says that the browser may use a desktop-width fallback for a page with a fixed viewport width, such as `width=1120` on desktop Wikipedia. The browser uses the width that the page asks for. The advice now gives the width and what it does on a phone, and says that you can ignore it if phones get another page. The score is the same [#195](https://github.com/sitespeedio/coach-core/pull/195).
