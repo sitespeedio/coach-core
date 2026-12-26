@@ -1,5 +1,14 @@
 # CHANGELOG - coach-core
 
+## 9.4.5 - 2026-12-27
+### Fixed
+* The long task advice lists the script behind each long task, with the duration, the start time, the script URL, the function and what called it, from the Long Animation Frame data in Chrome. Before, the offenders were only "self" or "cross-origin-descendant", which did not help to find the cause. A task in an iframe from another site is named as that, because Chrome gives no script data for it [#210](https://github.com/sitespeedio/coach-core/pull/210).
+* The third party cookie advice counts each cookie one time. Before, a cookie that was set again in many responses was counted for each response, so the advice gave too many cookies, listed the same domain again and again and gave a too low score. The offenders now also show the cookie name [#208](https://github.com/sitespeedio/coach-core/pull/208).
+* The page title advice gives the score 90 instead of 50 for a title longer than 60 characters. Search engines have no maximum title length, they only cut a long title in the results, so the advice now tells you to put the important words first. The description also says that browsers and screen readers use the title [#212](https://github.com/sitespeedio/coach-core/pull/212).
+* The long headers advice is a short summary: how many headers are too long, how many are from third parties and which one is the longest. Before, it had one sentence for each header, which was a wall of text on pages with many ad redirects. The offenders show the header name and length, longest first, and the description says why long headers matter [#213](https://github.com/sitespeedio/coach-core/pull/213).
+* The JavaScript and CSS size offenders are sorted by transfer size, largest first [#211](https://github.com/sitespeedio/coach-core/pull/211).
+* The page size and JavaScript size advice use the December 2026 median from the HTTP Archive. Before, the page size advice used 2024 numbers and said that the rule fires above the median, which was not true for mobile [#209](https://github.com/sitespeedio/coach-core/pull/209).
+
 ## 9.4.4 - 2026-12-26
 ### Fixed
 * The private header advice now checks only first party responses. Before, `Cache-Control: private` from Google Fonts, Google Tag Manager, image CDNs and ad pixels cost 10 points each, so many pages got 0 for headers that they cannot change. The advice also explains that `private` stops a CDN from caching the response, not the browser [#206](https://github.com/sitespeedio/coach-core/pull/206).
