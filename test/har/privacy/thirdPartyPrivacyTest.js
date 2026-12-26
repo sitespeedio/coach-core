@@ -21,5 +21,5 @@ test('Third-party privacy / deducts proportional to the third-party share', asyn
   const result = await har.firstAdviceForTestFile('referrerPolicy.har');
   const advice = result.privacy.adviceList.thirdPartyPrivacy;
   t.true(advice.score >= 0 && advice.score <= 100);
-  t.regex(advice.advice, /third party|3rd party/i);
+  t.regex(advice.advice, /third part(y|ies)/i);
 });
