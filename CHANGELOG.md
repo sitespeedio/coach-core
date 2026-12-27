@@ -1,5 +1,13 @@
 # CHANGELOG - coach-core
 
+## 9.4.8 - 2026-12-27
+### Fixed
+* The MIME type advice no longer flags binary data that a script loads with `fetch()` when the HAR from Chrome does not have the `Sec-Fetch-Dest` request header. The advice now uses the resource type from Chrome too. The advice and the description tell you to send the right `Content-Type`, and what `X-Content-Type-Options: nosniff` does [#218](https://github.com/sitespeedio/coach-core/pull/218).
+* The Google Analytics advice finds GA4 that Google Tag Manager loads, and names the measurement ID, for example G-FVS0NPHWBY. The text no longer says that the page always shares data that the user did not agree to; it tells what Google gets and that you need consent in the EU [#218](https://github.com/sitespeedio/coach-core/pull/218).
+* Updated to PageXray 5.2.0 [#219](https://github.com/sitespeedio/coach-core/pull/219):
+  * The default first party matches the domain name only as a whole part of the host name. A short domain like di.se made unrelated hosts like doubleclick.net first party, so the third party advice missed them. If you do not set the first party, the third party advice and cookie numbers can change.
+  * A cookie without a `Domain` attribute that a third party sets is now a third party cookie.
+
 ## 9.4.7 - 2026-12-27
 ### Fixed
 * The third party privacy advice names the services and their number of requests, and tells which of them make the score 0. Before, it counted requests by category with internal names like "utility", and the categories added up to more than the requests, because the Google services were counted twice. The offenders are grouped by service [#217](https://github.com/sitespeedio/coach-core/pull/217).
