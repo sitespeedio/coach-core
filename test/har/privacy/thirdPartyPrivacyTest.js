@@ -13,6 +13,21 @@ test('Third-party privacy / scores 0 on a page with surveillance third parties',
   t.regex(advice.advice, /surveillance|harvest data/i);
 });
 
+test('Third-party privacy / names the services and groups the offenders by service', async (t) => {
+  // Google/Doubleclick Ads has the most third party requests in the fixture
+  const result = await har.firstAdviceForTestFile('www.nytimes.com.har', {
+    firstParty: 'nytimes\\.com'
+  });
+  const advice = result.privacy.adviceList.thirdPartyPrivacy;
+  t.regex(
+    advice.advice,
+    /The services are Google\/Doubleclick Ads \(15 requests\)/
+  );
+  t.regex(advice.advice, /and 25 other services\./);
+  t.is(advice.offending.length, 96);
+  t.true(advice.offending[0].startsWith('Google/Doubleclick Ads: '));
+});
+
 test('Third-party privacy / deducts proportional to the third-party share', async (t) => {
   // referrerPolicy.har is an https://www.sitespeed.io/ document with only
   // a handful of requests, none of them surveillance-categorised. The
