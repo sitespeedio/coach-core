@@ -1,5 +1,10 @@
 # CHANGELOG - coach-core
 
+## 9.4.6 - 2026-12-27
+### Fixed
+* The image size advice lists the images, largest first. Before, it said that the images were too large but showed no offenders. The advice now gives the coach limit and says what to do, starting with the largest images. The description no longer says that images do not affect the first paint: a large image is often the Largest Contentful Paint element [#215](https://github.com/sitespeedio/coach-core/pull/215).
+* The page size offenders are sorted by transfer size, largest first, the same as the JavaScript and CSS size offenders [#214](https://github.com/sitespeedio/coach-core/pull/214).
+
 ## 9.4.5 - 2026-12-27
 ### Fixed
 * The long task advice lists the script behind each long task, with the duration, the start time, the script URL, the function and what called it, from the Long Animation Frame data in Chrome. Before, the offenders were only "self" or "cross-origin-descendant", which did not help to find the cause. A task in an iframe from another site is named as that, because Chrome gives no script data for it [#210](https://github.com/sitespeedio/coach-core/pull/210).
