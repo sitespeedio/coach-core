@@ -1,5 +1,11 @@
 # CHANGELOG - coach-core
 
+## 9.4.7 - 2026-12-27
+### Fixed
+* The third party privacy advice names the services and their number of requests, and tells which of them make the score 0. Before, it counted requests by category with internal names like "utility", and the categories added up to more than the requests, because the Google services were counted twice. The offenders are grouped by service [#217](https://github.com/sitespeedio/coach-core/pull/217).
+* The session replay advice names the tool, for example Microsoft Clarity, instead of counting scripts, and tells you when the page loads Microsoft Clarity or Hotjar with two project IDs, so each visit is recorded two times. The text uses plain words, and the link to the research works again [#216](https://github.com/sitespeedio/coach-core/pull/216).
+* The surveillance advice names the company and the Google product, for example Google Ads, Google Analytics and Google Tag Manager, instead of listing bare googletagmanager.com URLs [#216](https://github.com/sitespeedio/coach-core/pull/216).
+
 ## 9.4.6 - 2026-12-27
 ### Fixed
 * The image size advice lists the images, largest first. Before, it said that the images were too large but showed no offenders. The advice now gives the coach limit and says what to do, starting with the largest images. The description no longer says that images do not affect the first paint: a large image is often the Largest Contentful Paint element [#215](https://github.com/sitespeedio/coach-core/pull/215).
