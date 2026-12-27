@@ -13,15 +13,16 @@ test('Third-party cookies / scores 0 on a page with many third-party cookies', a
 });
 
 test('Third-party cookies / counts a cookie set in many responses one time', async (t) => {
-  // The fixture sets the same cookies in many responses: 101 Set-Cookie
-  // values, 65 different cookies.
+  // The fixture sets the same cookies in many responses, but has 68
+  // different cookies. Three of them have no Domain= and belong to the
+  // third party host that set them.
   const result = await har.firstAdviceForTestFile('www.nytimes.com.har', {
     firstParty: 'nytimes\\.com'
   });
   const advice = result.privacy.adviceList.thirdPartyCookies;
-  t.is(advice.offending.length, 65);
-  t.is(new Set(advice.offending).size, 65);
-  t.is(advice.advice, 'The page sets 65 third party cookies.');
+  t.is(advice.offending.length, 68);
+  t.is(new Set(advice.offending).size, 68);
+  t.is(advice.advice, 'The page sets 68 third party cookies.');
 });
 
 test('Third-party cookies / scores 100 on a page with no third-party cookies', async (t) => {
