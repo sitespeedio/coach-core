@@ -73,6 +73,16 @@ for (const browser of BROWSERS) {
   );
 
   test.serial(
+    `Performance advice HTTP/1 / browser: ${browser} / The long task score follows the blocking time`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners.get(browser).run('longTasks.js');
+      // About 250 ms blocking time is between good (200 ms) and poor (600 ms)
+      t.true(result.score > 70 && result.score < 90, String(result.score));
+    }
+  );
+
+  test.serial(
     `Performance advice HTTP/1 / browser: ${browser} / A large and deep DOM should give a low score`,
     async (t) => {
       t.timeout(60_000);

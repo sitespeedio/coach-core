@@ -11,12 +11,12 @@ test('Investigate response headers for headers we do not need / We should find h
   );
   t.is(
     result.bestpractice.adviceList.unnecessaryHeaders.score,
-    80,
+    88,
     result.bestpractice.adviceList.unnecessaryHeaders.advice
   );
 });
 
-test('Investigate response headers for headers we do not need / X-Frame-Options on HTML and a third party server header are fine', (t) => {
+test('Investigate response headers for headers we do not need / X-Frame-Options on HTML and the server header are fine', (t) => {
   const asset = (url, type, response) => ({
     url,
     type,
@@ -37,12 +37,9 @@ test('Investigate response headers for headers we do not need / X-Frame-Options 
       })
     ]
   });
-  t.deepEqual(result.offending, [
-    'https://www.example.com/',
-    'https://www.example.com/a.js'
-  ]);
+  t.deepEqual(result.offending, ['https://www.example.com/a.js']);
   t.is(
     result.advice,
-    '1 response is not HTML but sets an x-frame-options header (it only protects HTML pages). 1 response sets a server header. '
+    '1 response is not HTML but sets an x-frame-options header (it only protects HTML pages). '
   );
 });

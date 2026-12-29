@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Long tasks</title>
+</head>
+<body>
+  <script>
+    // The page has no content, so there is no first contentful paint and
+    // the whole task counts: 300 ms is 250 ms blocking time
+    const end = performance.now() + 300;
+    while (performance.now() < end) {
+      // Keep the main thread busy
+    }
+  </script>
+</body>
+</html>

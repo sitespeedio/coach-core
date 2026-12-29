@@ -31,3 +31,13 @@ test('Avoid too many third party requests / does not say more bytes when the siz
   t.is(result.score, 100);
   t.is(result.advice, '');
 });
+
+test('Avoid too many third party requests / a share of third party requests alone is fine', (t) => {
+  const result = thirdParty.processPage({
+    firstPartyRegEx: 'example',
+    firstParty: { requests: 85, transferSize: 3_000_000 },
+    thirdParty: { requests: 15, transferSize: 500_000 }
+  });
+  t.is(result.score, 100);
+  t.is(result.advice, '');
+});
