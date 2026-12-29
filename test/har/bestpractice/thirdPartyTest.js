@@ -1,5 +1,6 @@
 import test from 'ava';
 import har from '../../help/har.js';
+import thirdParty from '../../../lib/har/bestpractice/thirdParty.js';
 
 test('Avoid too many third party requests / scores 0 when third-party traffic dominates the page', async (t) => {
   // www.nytimes.com.har has more requests and bytes from third-party
@@ -19,4 +20,14 @@ test('Avoid too many third party requests / does not flag a page where first-par
   const result = await har.firstAdviceForTestFile('referrerPolicy.har');
   const advice = result.bestpractice.adviceList.thirdParty;
   t.is(advice.score, 100);
+});
+
+test('Avoid too many third party requests / does not say more bytes when the sizes look the same', (t) => {
+  const result = thirdParty.processPage({
+    firstPartyRegEx: 'example',
+    firstParty: { requests: 10, transferSize: 2_200_000 },
+    thirdParty: { requests: 1, transferSize: 2_210_000 }
+  });
+  t.is(result.score, 100);
+  t.is(result.advice, '');
 });
