@@ -74,3 +74,28 @@ test('Use cache headers / A response with an ETag costs a request, not the bytes
   t.deepEqual(result.offending, ['https://www.example.com/a.css']);
   t.notRegex(result.advice, /It will save/);
 });
+
+test('Use cache headers / A prefetch for another page does not count', (t) => {
+  const asset = (url, request) => ({
+    url,
+    method: 'GET',
+    status: 200,
+    expires: 0,
+    transferSize: 1000,
+    headers: { request, response: {} }
+  });
+  const result = cacheHeaders.processPage({
+    url: 'https://www.example.com/',
+    finalUrl: 'https://www.example.com/',
+    assets: [
+      asset('https://www.example.com/about?_rsc=1', {
+        'next-router-prefetch': ['1']
+      }),
+      asset('https://www.example.com/next.html', {
+        'sec-purpose': ['prefetch']
+      }),
+      asset('https://www.example.com/data.json', {})
+    ]
+  });
+  t.deepEqual(result.offending, ['https://www.example.com/data.json']);
+});
