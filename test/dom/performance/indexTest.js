@@ -47,7 +47,9 @@ for (const browser of BROWSERS) {
     async (t) => {
       t.timeout(60_000);
       const result = await runners.get(browser).run('spof.js');
+      // The module script is deferred, so it is not a SPOF
       t.is(result.offending.length, 2);
+      t.false(result.offending.some((url) => url.endsWith('app.mjs')));
     }
   );
 
