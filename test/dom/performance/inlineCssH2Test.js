@@ -32,7 +32,8 @@ for (const browser of BROWSERS) {
           'inlineCss.js',
           'https://www.sitespeed.io/testcases/performance/inlinecss/inlineAndRequestCss.html'
         );
-      t.is(result.score, 95);
+      // Inline critical CSS with CSS requests is fine with HTTP/2
+      t.is(result.score, 100);
     }
   );
 
@@ -45,7 +46,8 @@ for (const browser of BROWSERS) {
           'inlineCss.js',
           'https://www.sitespeed.io/testcases/performance/inlinecss/noInlineAndRequestCss.html'
         );
-      t.is(result.score, 100);
+      // The CSS requests block the first render
+      t.is(result.score, 95);
     }
   );
 }
