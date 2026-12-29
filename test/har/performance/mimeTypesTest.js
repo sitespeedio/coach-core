@@ -50,3 +50,21 @@ test('Avoid incorrectly configured mime types / The response to a beacon does no
   });
   t.is(result.score, 100);
 });
+
+test('Avoid incorrectly configured mime types / A third party response does not count', (t) => {
+  const asset = (url) => ({
+    url,
+    type: 'other',
+    status: 200,
+    resourceType: 'script',
+    headers: { response: { 'content-type': ['application/octet-stream'] } }
+  });
+  const result = mimeTypes.processPage({
+    firstPartyRegEx: '(^|[.-])example(-[^.]*)?(\\.(co|com|org|net|ac|gov))?\\.[^.]+$',
+    assets: [
+      asset('https://static.example.com/app.js'),
+      asset('https://cdn.adnetwork.com/creative.js')
+    ]
+  });
+  t.deepEqual(result.offending, ['https://static.example.com/app.js']);
+});
