@@ -4,14 +4,15 @@ import unnecessaryHeaders from '../../../lib/har/bestpractice/unnecessaryHeaders
 
 test('Investigate response headers for headers we do not need / We should find headers that we do not need', async (t) => {
   const result = await har.firstAdviceForTestFile('unnecessaryHeaders.har');
+  // Only first party responses count
   t.is(
     result.bestpractice.adviceList.unnecessaryHeaders.offending.length,
-    10,
+    8,
     result.bestpractice.adviceList.unnecessaryHeaders.advice
   );
   t.is(
     result.bestpractice.adviceList.unnecessaryHeaders.score,
-    88,
+    90,
     result.bestpractice.adviceList.unnecessaryHeaders.advice
   );
 });
