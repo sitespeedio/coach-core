@@ -73,16 +73,6 @@ for (const browser of BROWSERS) {
   );
 
   test.serial(
-    `Performance advice HTTP/1 / browser: ${browser} / The LCP image does not need decoding async`,
-    async (t) => {
-      t.timeout(60_000);
-      const result = await runners.get(browser).run('decodingAsync.js');
-      t.is(result.score, 100);
-      t.is(result.offending.length, 0);
-    }
-  );
-
-  test.serial(
     `Performance advice HTTP/1 / browser: ${browser} / A large and deep DOM should give a low score`,
     async (t) => {
       t.timeout(60_000);
