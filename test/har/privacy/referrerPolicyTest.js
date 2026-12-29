@@ -35,7 +35,8 @@ test('Referrer policy / a page with the header gets full score without a meta ta
   t.is(advice.advice, '');
 });
 
-test('Referrer policy / a page without the header keeps the result of the meta tag check', async (t) => {
-  t.is((await merged('manyHeaders.har', 0)).score, 0);
-  t.is((await merged('manyHeaders.har', 100)).score, 100);
+test('Referrer policy / a page without the header is reported only by referrerPolicyHeader', async (t) => {
+  const advice = await merged('manyHeaders.har', 0);
+  t.is(advice.score, 100);
+  t.is(advice.advice, '');
 });
