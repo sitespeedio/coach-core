@@ -83,7 +83,7 @@
     }
   ],
   "dependencies": {
-    "pagexray": "5.2.0",
+    "pagexray": "5.2.1",
     "third-party-web": "0.30.0"
   }
 }
