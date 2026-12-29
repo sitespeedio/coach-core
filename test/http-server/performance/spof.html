@@ -7,6 +7,17 @@
   <script type="text/javascript" src="http://www.google.com/js/jquery-1.11.3.min.js" async></script>
   <script type="module" src="http://www.google.com/js/app.mjs"></script>
   <link href="http://www.google.com/css/main.css" media="all" rel="stylesheet">
+  <script>
+    // Load a style sheet from another host without blocking the render
+    const link = document.createElement('link');
+    const url = new URL('css/extras.css', location.href);
+    url.hostname = 'localhost';
+    link.href = url.href;
+    link.rel = 'preload';
+    link.as = 'style';
+    link.addEventListener('load', () => (link.rel = 'stylesheet'));
+    document.head.append(link);
+  </script>
 </head>
 <body>
   <p>Hepp</p>
