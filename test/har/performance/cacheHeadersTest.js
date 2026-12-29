@@ -55,3 +55,21 @@ test('Use cache headers / An error response and no-store are skipped', (t) => {
   });
   t.deepEqual(result.offending, ['https://www.example.com/cart.json']);
 });
+
+test('Use cache headers / A response with an ETag costs a request, not the bytes', (t) => {
+  const result = cacheHeaders.processPage({
+    finalUrl: 'https://www.example.com/',
+    assets: [
+      {
+        url: 'https://www.example.com/a.css',
+        status: 200,
+        transferSize: 9000,
+        expires: 0,
+        method: 'GET',
+        headers: { response: { etag: ['"abc"'] } }
+      }
+    ]
+  });
+  t.deepEqual(result.offending, ['https://www.example.com/a.css']);
+  t.notRegex(result.advice, /It will save/);
+});
