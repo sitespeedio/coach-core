@@ -50,6 +50,8 @@ for (const browser of BROWSERS) {
       // The module script is deferred, so it is not a SPOF
       t.is(result.offending.length, 2);
       t.false(result.offending.some((url) => url.endsWith('app.mjs')));
+      // The style sheet that a script loads without blocking is not a SPOF
+      t.false(result.offending.some((url) => url.endsWith('extras.css')));
     }
   );
 
