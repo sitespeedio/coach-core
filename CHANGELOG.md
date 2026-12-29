@@ -1,5 +1,23 @@
 # CHANGELOG - coach-core
 
+## 9.7.0 - 2026-12-29
+### Added
+* Ad networks count as companies that make money from data about users. The third party privacy advice used only the name of the service (Google, Facebook, AMP and YouTube), so Google Fonts gave a score of 0 while AppNexus, Amazon Ads and DoubleVerify on the same page did not count. Now all services in the ad category of third-party-web count, and the surveillance advice knows the largest ad tech domains (Xandr/AppNexus, Amazon Ads, DoubleVerify, Integral Ad Science, Comscore, Criteo, The Trade Desk, PubMatic, Magnite, OpenX, Taboola and Outbrain). The privacy score is lower for many pages with ads [#245](https://github.com/sitespeedio/coach-core/pull/245).
+
+### Fixed
+* Scripts with `type="module"` or `nomodule` are no longer counted as synchronous scripts in head. A module script is deferred by default, and a browser that supports modules does not load a `nomodule` script. They gave a SPOF error and counted in the DOM render blocking advice [#244](https://github.com/sitespeedio/coach-core/pull/244) [#259](https://github.com/sitespeedio/coach-core/pull/259).
+* The SPOF advice does not count a file that Chrome loaded without blocking the render, for example a style sheet that a script adds after a preload, and it does not count files from a subdomain of the site, like a CDN host on the same domain [#249](https://github.com/sitespeedio/coach-core/pull/249) [#253](https://github.com/sitespeedio/coach-core/pull/253).
+* The render blocking advice counts a style sheet in head as blocking when the page also preloads it in its `Link` response header. Chrome reports that request as not blocking, so a page with blocking style sheets got "There are no render blocking requests" [#260](https://github.com/sitespeedio/coach-core/pull/260).
+* The cache headers, unnecessary headers and compression advice count only first party responses, because you cannot change the headers of a third party. The redirect advice counts a redirect on a subdomain of the site as the site's own [#247](https://github.com/sitespeedio/coach-core/pull/247) [#248](https://github.com/sitespeedio/coach-core/pull/248) [#252](https://github.com/sitespeedio/coach-core/pull/252).
+* The cache headers advice skips prefetches for other pages: link prefetches and the prefetches of the Next.js router [#257](https://github.com/sitespeedio/coach-core/pull/257).
+* A redirect of the main document that only adds or removes www, or changes to HTTPS, now gets a score of 70 and advice to link to the final URL, instead of a score of 0 [#256](https://github.com/sitespeedio/coach-core/pull/256).
+* The long headers advice does not count `Content-Security-Policy`, `Permissions-Policy` and `Link`, which are long by design and are compressed by HTTP/2 and HTTP/3 [#243](https://github.com/sitespeedio/coach-core/pull/243).
+* The Strict-Transport-Security advice reads the directives in any case and order, so `includeSubdomains` and a `max-age` after another directive are found [#246](https://github.com/sitespeedio/coach-core/pull/246).
+* The lazy loading advice does not count inline images (`data:` URLs), which have nothing to download [#250](https://github.com/sitespeedio/coach-core/pull/250).
+* The content type advice accepts `text/vtt` for subtitles and does not check the responses to beacons, which the browser does not read [#251](https://github.com/sitespeedio/coach-core/pull/251) [#254](https://github.com/sitespeedio/coach-core/pull/254).
+* The DOM size advice describes its limits as the coach limits [#255](https://github.com/sitespeedio/coach-core/pull/255).
+* Updated PageXray to 5.2.1. The default first party no longer matches the name of the site in a subdomain of another site, for example a tracker at se-svt-endpoint.2cnt.net on svt.se [#258](https://github.com/sitespeedio/coach-core/pull/258).
+
 ## 9.6.0 - 2026-12-29
 ### Changed
 * Removed the NEL, Reporting-Endpoints, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy advice (`nelHeader`, `reportingEndpointsHeader`, `crossOriginEmbedderPolicyHeader` and `crossOriginResourcePolicyHeader`). They were in the privacy advice on almost every page, but none of them protects the privacy of the user, and most pages do not need COEP or CORP. If you have a budget or a dashboard for these advice, remove it [#240](https://github.com/sitespeedio/coach-core/pull/240).
