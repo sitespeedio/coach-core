@@ -5,8 +5,8 @@ import cacheHeaders from '../../../lib/har/performance/cacheHeaders.js';
 test('Use cache headers / We should be able to know if we have failing cache headers', async (t) => {
   const result = await har.firstAdviceForTestFile('cacheHeaders.har');
   t.is(result.performance.adviceList.cacheHeaders.score, 0);
-  // massive
-  t.is(result.performance.adviceList.cacheHeaders.offending.length, 41);
+  // massive: the ad and analytics responses with no-store do not count
+  t.is(result.performance.adviceList.cacheHeaders.offending.length, 20);
 });
 
 test('Use cache headers / We should be able to know if we the cache headers are OK', async (t) => {
@@ -34,4 +34,24 @@ test('Use cache headers / Redirects are skipped and the size is never NaN', (t) 
   });
   t.deepEqual(result.offending, ['https://www.example.com/a.js']);
   t.regex(result.advice, /It will save 2 kB the next access/);
+});
+
+test('Use cache headers / An error response and no-store are skipped', (t) => {
+  const asset = (url, status, cacheControl) => ({
+    url,
+    status,
+    transferSize: 1000,
+    expires: 0,
+    method: 'GET',
+    headers: { response: cacheControl ? { 'cache-control': [cacheControl] } : {} }
+  });
+  const result = cacheHeaders.processPage({
+    finalUrl: 'https://www.example.com/',
+    assets: [
+      asset('https://www.example.com/favicon.ico', 404),
+      asset('https://www.example.com/tag.js', 200, 'no-cache, no-store'),
+      asset('https://www.example.com/cart.json', 200)
+    ]
+  });
+  t.deepEqual(result.offending, ['https://www.example.com/cart.json']);
 });
