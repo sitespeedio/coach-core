@@ -1,5 +1,6 @@
 import test from 'ava';
 import har from '../../help/har.js';
+import thirdPartyPrivacy from '../../../lib/har/privacy/thirdPartyPrivacy.js';
 
 test('Third-party privacy / scores 0 on a page with surveillance third parties', async (t) => {
   // www.nytimes.com.har has third-party requests categorised as
@@ -37,4 +38,16 @@ test('Third-party privacy / deducts proportional to the third-party share', asyn
   const advice = result.privacy.adviceList.thirdPartyPrivacy;
   t.true(advice.score >= 0 && advice.score <= 100);
   t.regex(advice.advice, /third part(y|ies)/i);
+});
+
+test('Third-party privacy / an ad network counts as surveillance', (t) => {
+  const result = thirdPartyPrivacy.processPage({
+    url: 'https://www.example.com/',
+    assets: [
+      { url: 'https://www.example.com/', transferSize: 10_000 },
+      { url: 'https://ib.adnxs.com/', transferSize: 100 }
+    ]
+  });
+  t.is(result.score, 0);
+  t.regex(result.advice, /AppNexus is from a company that makes money/);
 });

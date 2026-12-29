@@ -31,4 +31,14 @@ for (const browser of BROWSERS) {
       t.is(result.score, 0);
     }
   );
+
+  test.serial(
+    `Privacy / browser: ${browser} / An ad network is surveillance`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners.get(browser).run('surveillance.js');
+      t.is(result.score, 0);
+      t.regex(result.advice, /Microsoft \(Xandr\)/);
+    }
+  );
 }
