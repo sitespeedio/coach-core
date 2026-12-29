@@ -4,9 +4,10 @@ import cacheHeaders from '../../../lib/har/performance/cacheHeaders.js';
 
 test('Use cache headers / We should be able to know if we have failing cache headers', async (t) => {
   const result = await har.firstAdviceForTestFile('cacheHeaders.har');
-  t.is(result.performance.adviceList.cacheHeaders.score, 0);
-  // massive: the ad and analytics responses with no-store do not count
-  t.is(result.performance.adviceList.cacheHeaders.offending.length, 20);
+  t.is(result.performance.adviceList.cacheHeaders.score, 60);
+  // The ad and analytics responses with no-store and the third party
+  // responses do not count
+  t.is(result.performance.adviceList.cacheHeaders.offending.length, 4);
 });
 
 test('Use cache headers / We should be able to know if we the cache headers are OK', async (t) => {
