@@ -108,4 +108,16 @@ for (const browser of BROWSERS) {
       t.is(result.advice, '');
     }
   );
+
+  test.serial(
+    `Performance advice HTTP/1 / browser: ${browser} / An inline image below the fold does not need loading="lazy"`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners
+        .get(browser)
+        .run('lazyLoadingImages.js', 'lazyLoadingImages.html');
+      t.is(result.offending.length, 1);
+      t.true(result.offending[0].endsWith('img/pirate.png'));
+    }
+  );
 }
