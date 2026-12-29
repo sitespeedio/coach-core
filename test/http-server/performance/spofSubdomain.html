@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>SPOF on a subdomain</title>
+  <script>
+    // The test server is an IP address, which has no subdomains
+    if (location.hostname !== 'example.localhost') {
+      location.replace(location.href.replace(location.hostname, 'example.localhost'));
+    }
+    const ownSubdomain = `http://static.example.localhost:${location.port}/performance/css/main.css`;
+    document.write(`<link rel="stylesheet" href="${ownSubdomain}">`);
+    document.write('<link rel="stylesheet" href="http://www.google.com/css/main.css">');
+  </script>
+</head>
+<body>
+  <p>Hepp</p>
+</body>
+</html>
