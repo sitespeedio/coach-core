@@ -4,7 +4,8 @@ import javascriptSize from '../../../lib/har/performance/javascriptSize.js';
 
 test("Don't send too many JavaScript files to the browser / We should be able to know if there are too many JavaScript files (javascriptSize)", async (t) => {
   const result = await har.firstAdviceForTestFile('javascriptSize.har');
-  t.is(result.performance.adviceList.javascriptSize.score, 50);
+  // 390.4 kB is over the limit of 250 kB, but not far over
+  t.is(result.performance.adviceList.javascriptSize.score, 83);
 });
 
 test("Don't send too many JavaScript files to the browser / We should be able to know if there are too many JavaScript files (javascriptSize2)", async (t) => {
@@ -26,7 +27,7 @@ test("Don't send too many JavaScript files to the browser / A prefetch for a lat
       asset('https://www.example.com/checkout.js', 'other', 0)
     ]
   });
-  t.is(result.score, 50);
+  t.is(result.score, 88);
   t.deepEqual(
     result.offending.map((offender) => offender.url),
     ['https://www.example.com/app.js']
