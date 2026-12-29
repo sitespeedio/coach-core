@@ -1,5 +1,23 @@
 # CHANGELOG - coach-core
 
+## 9.5.0 - 2026-12-29
+### Added
+* A new performance advice for a large or deep DOM. It uses the Lighthouse limits: it warns above 800 elements, takes more score above 1400 and 3000 elements, and flags a depth of more than 32. Before, the number of DOM elements and the depth were only info, so a page with 4000 elements got no advice [#220](https://github.com/sitespeedio/coach-core/pull/220).
+
+### Fixed
+* The JavaScript, CSS, image and page size advice take score step by step. Before, a page just over the limit got the same score as a page far over it: 290 kB of JavaScript scored the same as 2.2 MB, and 766 kB of images the same as 30 MB. Now being over a limit costs 10 points, and the cost grows to the most at four times the limit, so the size scores change for most pages [#228](https://github.com/sitespeedio/coach-core/pull/228).
+* The JavaScript size advice does not count scripts that the page prefetches for a later page, for example the checkout scripts in Shopify. The page does not run them [#223](https://github.com/sitespeedio/coach-core/pull/223).
+* The Google Analytics advice finds GA4 when a Google tag in Google Tag Manager sends the hits and the measurement ID is not in `google_tag_manager` or in the dataLayer. The advice now reads the ID from the hits [#221](https://github.com/sitespeedio/coach-core/pull/221).
+* The surveillance advice also uses the requests of the page, not only scripts and iframes, so it finds services that send data with other requests, for example Google Analytics hits [#222](https://github.com/sitespeedio/coach-core/pull/222).
+* The cache headers advice skips responses with `Cache-Control: no-store`, because the server chose not to cache them, and error responses, because the response OK advice reports them. The saved size counts only responses without an `ETag` or `Last-Modified` header: with one of them the browser gets a 304 without the body. Before, the advice could say that the page saves 8.9 MB when it saved a few kB [#225](https://github.com/sitespeedio/coach-core/pull/225) [#229](https://github.com/sitespeedio/coach-core/pull/229).
+* The unnecessary headers advice no longer tells you to remove `X-Frame-Options` from HTML pages, where it protects against clickjacking. It flags the header only on responses that are not HTML. It no longer counts the `server` header of third parties, which you cannot change, and it lists each response once [#224](https://github.com/sitespeedio/coach-core/pull/224).
+* A page without a referrer policy gets one warning, from the referrer policy header advice. Before, it got two warnings and lost score two times [#226](https://github.com/sitespeedio/coach-core/pull/226).
+* The Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy advice no longer cost privacy score. They do not protect the privacy of the user, and most pages do not need them. The advice is still there [#231](https://github.com/sitespeedio/coach-core/pull/231).
+* The decoding async advice does not count the LCP image, which is the most critical image on the page [#232](https://github.com/sitespeedio/coach-core/pull/232).
+* The third party advice no longer says that more bytes come from third parties when the two sizes look the same, for example 2.2 MB and 2.2 MB [#230](https://github.com/sitespeedio/coach-core/pull/230).
+* The link preview advice names only the parts that are missing. Before, it always said that the preview had no title and text that you chose [#233](https://github.com/sitespeedio/coach-core/pull/233).
+* Fixed the text of the redirect, favicon, many headers and unnecessary headers advice, for example "1 of the redirects are" and "15.1 kB bytes" [#227](https://github.com/sitespeedio/coach-core/pull/227) [#224](https://github.com/sitespeedio/coach-core/pull/224).
+
 ## 9.4.8 - 2026-12-27
 ### Fixed
 * The MIME type advice no longer flags binary data that a script loads with `fetch()` when the HAR from Chrome does not have the `Sec-Fetch-Dest` request header. The advice now uses the resource type from Chrome too. The advice and the description tell you to send the right `Content-Type`, and what `X-Content-Type-Options: nosniff` does [#218](https://github.com/sitespeedio/coach-core/pull/218).
