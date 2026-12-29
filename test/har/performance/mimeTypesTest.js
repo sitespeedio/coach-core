@@ -1,5 +1,6 @@
 import test from 'ava';
 import har from '../../help/har.js';
+import mimeTypes from '../../../lib/har/performance/mimeTypes.js';
 
 const harfileCorrect = 'mimeTypesCorrect.har';
 const harfileIncorrect = 'mimeTypesIncorrect.har';
@@ -16,4 +17,19 @@ test('Avoid incorrectly configured mime types / We should be able to know correc
   const result = await har.firstAdviceForTestFile(harfileCorrect);
   t.is(result.performance.adviceList.mimeTypes.score, 100);
   t.is(result.performance.adviceList.mimeTypes.offending.length, 0);
+});
+
+test('Avoid incorrectly configured mime types / Subtitles with text/vtt are correct', (t) => {
+  const result = mimeTypes.processPage({
+    assets: [
+      {
+        url: 'https://www.example.com/subtitles.vtt',
+        type: 'other',
+        status: 200,
+        resourceType: 'texttrack',
+        headers: { response: { 'content-type': ['text/vtt; charset=utf-8'] } }
+      }
+    ]
+  });
+  t.is(result.score, 100);
 });
