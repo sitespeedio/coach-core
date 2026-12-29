@@ -1,5 +1,19 @@
 # CHANGELOG - coach-core
 
+## 9.6.0 - 2026-12-29
+### Changed
+* Removed the NEL, Reporting-Endpoints, Cross-Origin-Embedder-Policy and Cross-Origin-Resource-Policy advice (`nelHeader`, `reportingEndpointsHeader`, `crossOriginEmbedderPolicyHeader` and `crossOriginResourcePolicyHeader`). They were in the privacy advice on almost every page, but none of them protects the privacy of the user, and most pages do not need COEP or CORP. If you have a budget or a dashboard for these advice, remove it [#240](https://github.com/sitespeedio/coach-core/pull/240).
+* Removed the decoding async advice (`decodingAsync`). It fired on almost every page, but browsers already decode most images off the main thread, so it gave little to act on [#238](https://github.com/sitespeedio/coach-core/pull/238).
+
+### Fixed
+* The long task advice scores the total blocking time after the first contentful paint, with the Lighthouse limits: up to 200 ms is good and more than 600 ms is poor. Before, each long task cost 20 points whatever its length, so one task of 64 ms gave a warning [#241](https://github.com/sitespeedio/coach-core/pull/241).
+* The inline CSS advice accepts inline CSS together with CSS requests on HTTP/2, the same as on HTTP/3: inline the critical CSS and load the rest. Only CSS requests in head without inline CSS cost score [#234](https://github.com/sitespeedio/coach-core/pull/234).
+* The third party advice only tells when third parties send more requests or bytes than the site itself. The share of third party requests is in the third party privacy advice, and the two advice showed different percentages [#235](https://github.com/sitespeedio/coach-core/pull/235).
+* The font advice allows four fonts (for example regular, italic, bold and bold italic) before it costs score. Before, two fonts gave the advice [#236](https://github.com/sitespeedio/coach-core/pull/236).
+* The unnecessary headers advice no longer flags the `server` header, which nearly every response has [#237](https://github.com/sitespeedio/coach-core/pull/237).
+* The long cache time advice counts only first party responses, because you cannot change the cache time of a third party [#239](https://github.com/sitespeedio/coach-core/pull/239).
+* The referrer policy header advice is info with a lower weight. Browsers today default to `strict-origin-when-cross-origin`, so a page without the header leaks little [#242](https://github.com/sitespeedio/coach-core/pull/242).
+
 ## 9.5.0 - 2026-12-29
 ### Added
 * A new performance advice for a large or deep DOM. It uses the Lighthouse limits: it warns above 800 elements, takes more score above 1400 and 3000 elements, and flags a depth of more than 32. Before, the number of DOM elements and the depth were only info, so a page with 4000 elements got no advice [#220](https://github.com/sitespeedio/coach-core/pull/220).
