@@ -103,6 +103,11 @@ export async function createTestRunner(browser, category, useHttp2) {
           ),
         30000
       );
+      // Wait until the page has painted, so that paint entries such as
+      // largest-contentful-paint exist, as they do in a real test
+      await driver.executeAsyncScript(
+        'const done = arguments[0]; requestAnimationFrame(() => requestAnimationFrame(() => done()));'
+      );
       return driver.executeScript(script);
     }
   };
