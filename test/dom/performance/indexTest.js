@@ -98,6 +98,17 @@ for (const browser of BROWSERS) {
   );
 
   test.serial(
+    `Performance advice HTTP/1 / browser: ${browser} / A file from a subdomain of the site is not a SPOF`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners
+        .get(browser)
+        .run('spof.js', 'spofSubdomain.html');
+      t.deepEqual(result.offending, ['http://www.google.com/css/main.css']);
+    }
+  );
+
+  test.serial(
     `Performance advice HTTP/1 / browser: ${browser} / A small DOM should not give advice`,
     async (t) => {
       t.timeout(60_000);
