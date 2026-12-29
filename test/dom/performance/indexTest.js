@@ -71,4 +71,27 @@ for (const browser of BROWSERS) {
       t.is(result.offending.length, 0);
     }
   );
+
+  test.serial(
+    `Performance advice HTTP/1 / browser: ${browser} / A large and deep DOM should give a low score`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners.get(browser).run('domSize.js');
+      t.is(result.score, 25);
+      t.true(result.advice.includes('1506 DOM elements'));
+      t.true(result.advice.includes('42 levels down'));
+    }
+  );
+
+  test.serial(
+    `Performance advice HTTP/1 / browser: ${browser} / A small DOM should not give advice`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners
+        .get(browser)
+        .run('domSize.js', 'spof.html');
+      t.is(result.score, 100);
+      t.is(result.advice, '');
+    }
+  );
 }

@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>DOM size</title>
+</head>
+<body>
+  <script>
+    // 1460 flat and 40 nested elements: 1506 elements and depth 42
+    for (let i = 0; i < 1460; i++) {
+      document.body.appendChild(document.createElement('p'));
+    }
+    let parent = document.body;
+    for (let i = 0; i < 40; i++) {
+      parent = parent.appendChild(document.createElement('div'));
+    }
+  </script>
+</body>
+</html>
