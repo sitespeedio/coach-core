@@ -1,6 +1,6 @@
 {
   "name": "coach-core",
-  "version": "9.4.8",
+  "version": "9.5.0",
   "description": "Core package for the Coach.",
   "keywords": [
     "performance",
