@@ -33,3 +33,20 @@ test('Avoid incorrectly configured mime types / Subtitles with text/vtt are corr
   });
   t.is(result.score, 100);
 });
+
+test('Avoid incorrectly configured mime types / The response to a beacon does not count', (t) => {
+  const result = mimeTypes.processPage({
+    assets: [
+      {
+        url: 'https://collect.example.org/events',
+        type: 'other',
+        status: 200,
+        resourceType: 'ping',
+        headers: {
+          response: { 'content-type': ['application/octet-stream'] }
+        }
+      }
+    ]
+  });
+  t.is(result.score, 100);
+});
