@@ -211,6 +211,11 @@ for (const browser of BROWSERS) {
       // og:description is missing and og:image is not a full URL
       t.is(result.score, 50);
       t.deepEqual(result.offending, ['og:description', '/img/preview.png']);
+      t.true(
+        result.advice.startsWith(
+          'The page has no og:description, so a shared link to it gets a preview with a text that the app guesses.'
+        )
+      );
     }
   );
 
@@ -234,6 +239,10 @@ for (const browser of BROWSERS) {
         .get(browser)
         .run('linkPreview.js', 'pageTitle.html');
       t.is(result.score, 0);
+      t.is(
+        result.advice,
+        'The page has no og:title, og:description, og:image, so a shared link to it gets a preview without an image and with a title and text that the app guesses.'
+      );
     }
   );
 
