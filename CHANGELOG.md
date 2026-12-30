@@ -1,5 +1,13 @@
 # CHANGELOG - coach-core
 
+## 9.7.1 - 2026-12-30
+### Fixed
+* The content type advice counts only first party responses, because you cannot change the headers of a third party [#261](https://github.com/sitespeedio/coach-core/pull/261).
+* The mixed content advice does not count the HSTS upgrades that Chrome does itself. Chrome changes the request to HTTPS before it is sent, and the HAR shows it as a 307 response on HTTP. The advice also says when the HTTP responses come from third parties [#262](https://github.com/sitespeedio/coach-core/pull/262).
+* The favicon advice says each problem once and lists each favicon with a problem once. A page that requested the same favicon twice got the text and the penalty twice [#263](https://github.com/sitespeedio/coach-core/pull/263).
+* The LCP image hints advice lists the LCP image once when it is lazy loaded and also has no `fetchpriority` [#264](https://github.com/sitespeedio/coach-core/pull/264).
+* The image size advice counts each file once. A page that loaded an SVG sprite with and without a `#fragment` got the size of the sprite twice [#265](https://github.com/sitespeedio/coach-core/pull/265).
+
 ## 9.7.0 - 2026-12-29
 ### Added
 * Ad networks count as companies that make money from data about users. The third party privacy advice used only the name of the service (Google, Facebook, AMP and YouTube), so Google Fonts gave a score of 0 while AppNexus, Amazon Ads and DoubleVerify on the same page did not count. Now all services in the ad category of third-party-web count, and the surveillance advice knows the largest ad tech domains (Xandr/AppNexus, Amazon Ads, DoubleVerify, Integral Ad Science, Comscore, Criteo, The Trade Desk, PubMatic, Magnite, OpenX, Taboola and Outbrain). The privacy score is lower for many pages with ads [#245](https://github.com/sitespeedio/coach-core/pull/245).
