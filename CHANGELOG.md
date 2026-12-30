@@ -1,5 +1,12 @@
 # CHANGELOG - coach-core
 
+## 9.7.2 - 2026-12-30
+### Fixed
+* The long cache advice tells you about cache times shorter than 30 days, not shorter than one year. A site that cached its versioned files for 360 days with `immutable` was told that hundreds of files had a short cache time. The browser removes most files from its cache before a month, so a longer time seldom helps. The advice still recommends one year with `immutable` for versioned files [#266](https://github.com/sitespeedio/coach-core/pull/266).
+* The keep-alive advice counts only first party responses. On pages with ads it listed only the ad servers that sync cookies, and you cannot change how a third party handles its connections [#267](https://github.com/sitespeedio/coach-core/pull/267).
+* The charset advice names the character set that the page uses, for example windows-1252, and says what can go wrong. Before, it only asked "You are not using charset UTF-8?" [#269](https://github.com/sitespeedio/coach-core/pull/269).
+* Fixed the grammar in the mixed content advice [#268](https://github.com/sitespeedio/coach-core/pull/268).
+
 ## 9.7.1 - 2026-12-30
 ### Fixed
 * The content type advice counts only first party responses, because you cannot change the headers of a third party [#261](https://github.com/sitespeedio/coach-core/pull/261).
