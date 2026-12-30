@@ -26,3 +26,27 @@ test('Use favicon / Each problem and each favicon is reported once', (t) => {
   t.deepEqual(result.offending, ['https://www.example.com/favicon.ico']);
   t.is(result.score, 50);
 });
+
+test('Use favicon / A redirect to the favicon is not a problem of the favicon', (t) => {
+  const result = favicon.processPage({
+    assets: [
+      {
+        url: 'https://www.example.com/favicon.ico',
+        type: 'favicon',
+        status: 301,
+        transferSize: 500,
+        expires: 0
+      },
+      {
+        url: 'https://www.example.com/1234/favicon.ico',
+        type: 'favicon',
+        status: 200,
+        transferSize: 1500,
+        expires: 31_536_000
+      }
+    ]
+  });
+  t.is(result.score, 100);
+  t.is(result.advice, '');
+  t.deepEqual(result.offending, []);
+});
