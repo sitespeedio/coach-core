@@ -3,7 +3,9 @@ import har from '../../help/har.js';
 
 test('Avoid closing a connection that can be used again / We should be able to find connection close', async (t) => {
   const result = await har.firstAdviceForTestFile('connectionKeepAlive.har');
-  t.is(result.performance.adviceList.connectionKeepAlive.offending.length, 18);
+  // 13 first party requests. The ad servers that close the connection are
+  // third parties and do not count.
+  t.is(result.performance.adviceList.connectionKeepAlive.offending.length, 13);
   t.is(result.performance.adviceList.connectionKeepAlive.score, 0);
 });
 
