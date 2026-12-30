@@ -1,5 +1,10 @@
 # CHANGELOG - coach-core
 
+## 9.7.3 - 2026-12-30
+### Fixed
+* The favicon advice does not count a redirect to the favicon as a broken favicon. A site that redirected the favicon to a versioned URL got "The favicon returned 301. The favicon has no cache time.", although the favicon after the redirect was fine and cached for a year. The redirect advice already counts the redirect [#270](https://github.com/sitespeedio/coach-core/pull/270).
+* The example in the README runs: it uses `import`, reads the HAR from a file and shows how to run the DOM advice with Puppeteer or Selenium. Thank you [@M-arcus](https://github.com/M-arcus) for the first fixes in [#130](https://github.com/sitespeedio/coach-core/pull/130) [#271](https://github.com/sitespeedio/coach-core/pull/271).
+
 ## 9.7.2 - 2026-12-30
 ### Fixed
 * The long cache advice tells you about cache times shorter than 30 days, not shorter than one year. A site that cached its versioned files for 360 days with `immutable` was told that hundreds of files had a short cache time. The browser removes most files from its cache before a month, so a longer time seldom helps. The advice still recommends one year with `immutable` for versioned files [#266](https://github.com/sitespeedio/coach-core/pull/266).
