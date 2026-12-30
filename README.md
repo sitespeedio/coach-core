@@ -6,7 +6,7 @@
 
 ![The coach](img/coach.png)
 
-The coach helps you find performance, best practice and privacy problems on your web page. *coach-core* holds the JavaScript functionality to analyse your page, the [Coach project](https://github.com/sitespeedio/coach) is the CLI.
+The coach helps you find performance, best practice and privacy problems on your web page. *coach-core* holds the JavaScript functionality to analyse your page. To run the coach on your pages, use [sitespeed.io](https://www.sitespeed.io/): it runs the coach in every test and shows the advice in the result. Use *coach-core* directly when you build your own tool.
 
 ```js
 import { readFile } from 'node:fs/promises';
