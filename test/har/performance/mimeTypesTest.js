@@ -68,3 +68,24 @@ test('Avoid incorrectly configured mime types / A third party response does not 
   });
   t.deepEqual(result.offending, ['https://static.example.com/app.js']);
 });
+
+test('Avoid incorrectly configured mime types / The advice names the content types', (t) => {
+  const asset = (url, type) => ({
+    url,
+    type: 'other',
+    status: 200,
+    resourceType: 'script',
+    headers: { response: type ? { 'content-type': [type] } : {} }
+  });
+  const result = mimeTypes.processPage({
+    assets: [
+      asset('https://a.com/app.js', 'text/plain'),
+      asset('https://a.com/b.js', 'text/plain'),
+      asset('https://a.com/c.js')
+    ]
+  });
+  t.is(
+    result.advice,
+    'The page has 3 responses with a wrong or unknown content type: text/plain (2), no content type (1).'
+  );
+});
