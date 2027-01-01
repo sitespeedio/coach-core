@@ -62,3 +62,25 @@ test('Trackers before consent / a page without trackers is OK', (t) => {
     100
   );
 });
+
+test('Trackers before consent / trackers for EU sites without --consent are flagged', (t) => {
+  const result = rule.processPage({}, dom, { eu: true, consentGiven: '' });
+  t.is(result.score, 0);
+  t.is(
+    result.advice,
+    'The page loads Google Analytics, Meta and Hotjar before the user has made a choice in a consent dialog. A site under EU law must start the trackers only after the user agrees.'
+  );
+});
+
+test('Trackers before consent / trackers for EU sites after accept are OK', (t) => {
+  const result = rule.processPage({}, dom, {
+    eu: true,
+    consent: 'accept',
+    consentGiven: 'OneTrust API'
+  });
+  t.is(result.score, 100);
+});
+
+test('Trackers before consent / trackers for EU sites in scripts are not known', (t) => {
+  t.is(rule.processPage({}, dom, { eu: true }).score, 100);
+});
