@@ -1,5 +1,23 @@
 # CHANGELOG - coach-core
 
+## 9.8.0 - 2027-01-01
+### Added
+* New privacy advice for fonts from Google Fonts. Each font request sends the IP address of the user to Google, and in 2022 a German court found that this breaks the GDPR without consent. The advice tells you to host the fonts yourself. Google Maps, also as an embedded map, is now one of the Google services in the surveillance advice [#275](https://github.com/sitespeedio/coach-core/pull/275).
+* New privacy advice for the cookies that your own site sets without `Secure`, `HttpOnly` (for session cookies) or `SameSite`. The advice names each cookie and what it is missing [#276](https://github.com/sitespeedio/coach-core/pull/276).
+* New privacy advice for trackers that run without the consent of the user. When sitespeed.io tests with `--browsertime.consent`, it tells the coach if the consent was given. The advice then tells you when the page loads trackers even though the test rejected the consent, or when the test found no consent dialog. Tests without `--browsertime.consent` do not get the advice. It needs a sitespeed.io version that passes the consent to the coach [#278](https://github.com/sitespeedio/coach-core/pull/278).
+* New best practice advice for the canonical link. It tells you when the page has no canonical link, has more than one that point to different URLs, or has one that is relative or uses HTTP [#279](https://github.com/sitespeedio/coach-core/pull/279).
+* New performance advice for pages that cannot use the back/forward cache, because the main document has `Cache-Control: no-store`. Then the page loads again each time the user goes back or forward [#280](https://github.com/sitespeedio/coach-core/pull/280).
+* New performance advice for your own domains that still use HTTP/1.1. It lists each domain with the number of requests. Third party domains are not checked [#281](https://github.com/sitespeedio/coach-core/pull/281).
+* New performance advice for CSS that is loaded with `@import`. The browser finds such a file only after it has downloaded and parsed the CSS that imports it, so the first render waits longer [#282](https://github.com/sitespeedio/coach-core/pull/282).
+
+The new advice can make the score of a page lower.
+
+### Fixed
+* The scaled images advice said "1 image that are scaled" and "the browser don't need". In Firefox, the render blocking advice used an older text that repeated each large CSS URL with "the magic number TCP window size". It now has the same short text as in Chrome [#272](https://github.com/sitespeedio/coach-core/pull/272).
+* The title advice shows the title, so you can see which words to move or remove [#273](https://github.com/sitespeedio/coach-core/pull/273).
+* More advice says what is wrong: the too long meta description is shown, each error code lists its URLs, the wrong content types are named, the Google Tag Manager advice shows the container IDs, the YouTube, Facebook and fingerprint advice list the scripts and iframes, and a high layout shift lists the elements that moved [#274](https://github.com/sitespeedio/coach-core/pull/274).
+* The referrer advice gave full score to `unsafe-url` and `no-referrer-when-downgrade`, which send the full URL with the query string to other sites. Now both the header and the meta tag are checked, and the last policy in a header list is used, as browsers do [#277](https://github.com/sitespeedio/coach-core/pull/277).
+
 ## 9.7.3 - 2026-12-30
 ### Fixed
 * The favicon advice does not count a redirect to the favicon as a broken favicon. A site that redirected the favicon to a versioned URL got "The favicon returned 301. The favicon has no cache time.", although the favicon after the redirect was fine and cached for a year. The redirect advice already counts the redirect [#270](https://github.com/sitespeedio/coach-core/pull/270).
