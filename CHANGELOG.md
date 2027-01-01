@@ -1,5 +1,11 @@
 # CHANGELOG - coach-core
 
+## 9.9.0 - 2027-01-01
+### Added
+* New privacy advice that tells when the site is served through a US company: Cloudflare, Akamai, Fastly, Amazon CloudFront, Microsoft Azure Front Door, Vercel or Netlify. The company decrypts all traffic to the site, including cookies and forms, and US law can require it to hand over data. By default the advice is information only and does not change the score. When you tell that the site is under EU law (`options.eu`, `--eu` in sitespeed.io), it is a warning that lowers the privacy score [#283](https://github.com/sitespeedio/coach-core/pull/283).
+* The advice for trackers before consent also checks sites under EU law that are tested without a consent (`options.eu` without `options.consent`). The test then gets what a new user gets before they make a choice in the consent dialog, and each tracker that runs is an error [#284](https://github.com/sitespeedio/coach-core/pull/284).
+* A HAR advice can set its own weight and severity in its result, so the same advice can be information for one test and a warning for another [#283](https://github.com/sitespeedio/coach-core/pull/283).
+
 ## 9.8.0 - 2027-01-01
 ### Added
 * New privacy advice for fonts from Google Fonts. Each font request sends the IP address of the user to Google, and in 2022 a German court found that this breaks the GDPR without consent. The advice tells you to host the fonts yourself. Google Maps, also as an embedded map, is now one of the Google services in the surveillance advice [#275](https://github.com/sitespeedio/coach-core/pull/275).
