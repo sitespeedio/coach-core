@@ -49,3 +49,18 @@ test("US CDN / names Fastly from the X-Served-By header", (t) => {
   );
   t.true(result.advice.startsWith("The site is served through Fastly,"));
 });
+
+test("US CDN / gives a warning for EU users", (t) => {
+  const result = usCdn.processPage(
+    page({ "cf-ray": ["a7320671786fc29d-VIE"] }),
+    {},
+    { eu: true },
+  );
+  t.is(result.score, 50);
+  t.is(result.weight, 5);
+  t.is(result.severity, "warn");
+  t.is(
+    result.advice,
+    "The site is served through Cloudflare, a US company that decrypts all traffic to the site. US law can require it to hand over data, and the transfer to the US rests on the EU-US Data Privacy Framework, which can be struck down like the two before it. Consider an EU company or an EU-only option.",
+  );
+});
