@@ -24,3 +24,26 @@ test('Avoid multiple fonts on a page / Four fonts are fine, the fifth costs scor
   t.is(fewFonts.processPage(page(4)).score, 100);
   t.is(fewFonts.processPage(page(5)).score, 90);
 });
+
+test('Avoid multiple fonts on a page / Fonts over 150 kB cost score', (t) => {
+  const page = {
+    assets: [
+      {
+        type: 'font',
+        url: 'https://www.example.com/regular.ttf',
+        transferSize: 120_000
+      },
+      {
+        type: 'font',
+        url: 'https://www.example.com/bold.ttf',
+        transferSize: 120_000
+      }
+    ]
+  };
+  const result = fewFonts.processPage(page);
+  t.is(result.score, 82);
+  t.is(
+    result.advice,
+    'The fonts are 240 kB, 90 kB over the limit of 150 kB. Subset each font to the characters that the page uses, and use WOFF2.'
+  );
+});
