@@ -1,5 +1,21 @@
 # CHANGELOG - coach-core
 
+## 9.10.0 - 2027-01-02
+### Added
+* The font advice also checks the size of the fonts. Fonts over 150 kB lower the score, and the advice tells you to subset the fonts and use WOFF2 [#291](https://github.com/sitespeedio/coach-core/pull/291).
+* When the site is under EU law (`options.eu`, `--eu` in sitespeed.io), the third party privacy advice names each third party service that comes through a US CDN, for example Siteimprove through Cloudflare. The score does not change [#287](https://github.com/sitespeedio/coach-core/pull/287).
+
+### Changed
+* The image size, CSS size and font limits are based on the December 2026 HTTP Archive median for the top 100,000 sites. Images: 800 kB on desktop and 600 kB on mobile (was 700 kB). CSS: 75 kB transfer size and 250 kB uncompressed (was 150 kB and 500 kB), so many more pages get the CSS advice [#289](https://github.com/sitespeedio/coach-core/pull/289) [#290](https://github.com/sitespeedio/coach-core/pull/290) [#291](https://github.com/sitespeedio/coach-core/pull/291).
+* The DOM size advice warns from 1400 elements, not 800, as web.dev calls a DOM excessive above 1400 elements. More than 3000 elements gives a lower score [#286](https://github.com/sitespeedio/coach-core/pull/286).
+* The third party privacy score counts the third party services, 10 points each, not the share of requests. The same tracker now gives the same score on a small page and on a large page [#287](https://github.com/sitespeedio/coach-core/pull/287).
+* The unnecessary headers advice costs 10 points for each kind of header, not 1 point for each response, tells why each header is unnecessary and how to fix it, and each offender names its header [#293](https://github.com/sitespeedio/coach-core/pull/293).
+* The JavaScript size advice tells how far over the limits the page is and which script is the largest [#285](https://github.com/sitespeedio/coach-core/pull/285).
+
+### Fixed
+* The URL advice finds the session id in the path (`;jsessionid=`, as Java adds it) and other session ids (`PHPSESSID`, `sessionid`, `sid`). The length counts only the path and the query without `utm_` parameters, so a readable URL on a long domain does not get the advice, and the advice shows what to shorten [#292](https://github.com/sitespeedio/coach-core/pull/292).
+* The error response advice no longer says that error responses are never cached, and it names the number of errors only once [#288](https://github.com/sitespeedio/coach-core/pull/288).
+
 ## 9.9.0 - 2027-01-01
 ### Added
 * New privacy advice that tells when the site is served through a US company: Cloudflare, Akamai, Fastly, Amazon CloudFront, Microsoft Azure Front Door, Vercel or Netlify. The company decrypts all traffic to the site, including cookies and forms, and US law can require it to hand over data. By default the advice is information only and does not change the score. When you tell that the site is under EU law (`options.eu`, `--eu` in sitespeed.io), it is a warning that lowers the privacy score [#283](https://github.com/sitespeedio/coach-core/pull/283).
