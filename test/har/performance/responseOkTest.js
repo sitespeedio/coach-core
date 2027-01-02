@@ -24,6 +24,19 @@ test('Avoid 40X and 50X / The advice names the URLs for each code', (t) => {
   });
   t.is(
     result.advice,
-    'The page has 2 error responses. The page has 1 response with code 404: https://a.com/missing.css. The page has 1 response with code 500: https://a.com/broken.js. '
+    'The page has 2 error responses: 1 with code 404 (https://a.com/missing.css), 1 with code 500 (https://a.com/broken.js).'
+  );
+});
+
+test('Avoid 40X and 50X / The advice names the code once when all errors have the same code', (t) => {
+  const result = responseOk.processPage({
+    assets: [
+      { url: 'https://a.com/photo.jpg', status: 404 },
+      { url: 'https://a.com/font.woff2', status: 404 }
+    ]
+  });
+  t.is(
+    result.advice,
+    'The page has 2 error responses with code 404: https://a.com/photo.jpg, https://a.com/font.woff2.'
   );
 });
