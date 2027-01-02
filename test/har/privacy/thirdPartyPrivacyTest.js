@@ -75,3 +75,30 @@ test('Third-party privacy / an ad network counts as surveillance', (t) => {
   t.is(result.score, 0);
   t.regex(result.advice, /AppNexus is from a company that makes money/);
 });
+
+test('Third-party privacy / with --eu, tells when a service is served through a US CDN', (t) => {
+  const page = {
+    url: 'https://www.example.com/',
+    assets: [
+      {
+        url: 'https://www.example.com/',
+        transferSize: 10_000,
+        headers: { response: { server: ['nginx'] } }
+      },
+      {
+        url: 'https://siteimproveanalytics.com/js/siteanalyze_1.js',
+        transferSize: 90_000,
+        headers: { response: { 'cf-ray': ['8f1a2b3c4d5e6f70-CPH'] } }
+      }
+    ]
+  };
+  const eu = thirdPartyPrivacy.processPage(page, undefined, { eu: true });
+  t.is(eu.score, 90);
+  t.true(
+    eu.advice.endsWith(
+      ' Siteimprove is served through Cloudflare, a US company that sees the IP address of the user and the page.'
+    )
+  );
+  const notEu = thirdPartyPrivacy.processPage(page);
+  t.false(notEu.advice.includes('Cloudflare'));
+});
