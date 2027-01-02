@@ -124,6 +124,37 @@ for (const browser of BROWSERS) {
   );
 
   test.serial(
+    `Best practice / browser: ${browser} / We should find a session id in the path and in the query`,
+    async (t) => {
+      t.timeout(60_000);
+      const inPath = await runners
+        .get(browser)
+        .run('url.js', 'url.html;jsessionid=ecdeed');
+      t.is(inPath.score, 0, 'in the path ' + inPath.advice);
+      const php = await runners
+        .get(browser)
+        .run('url.js', 'url.html?PHPSESSID=ecdeed');
+      t.is(php.score, 0);
+    }
+  );
+
+  test.serial(
+    `Best practice / browser: ${browser} / Campaign parameters and the fragment do not count`,
+    async (t) => {
+      t.timeout(60_000);
+      const long = 'thisisasuperlongurlthatyoureallyshouldavoidwhenyoucreateanewsitepleasedoitoritwillbreakyou';
+      const result = await runners
+        .get(browser)
+        .run(
+          'url.js',
+          `url.html?utm_source=${long}&utm_medium=a&utm_campaign=b#${long}`
+        );
+      t.is(result.score, 100);
+      t.is(result.advice, '');
+    }
+  );
+
+  test.serial(
     `Best practice / browser: ${browser} / We should be able to know if we use more than 2 parameters on a page`,
     async (t) => {
       t.timeout(60_000);

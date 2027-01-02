@@ -28,7 +28,10 @@ let server;
 let isListening = false;
 
 function resolveRequestPath(urlPath) {
-  const pathOnly = decodeURIComponent(urlPath.split('?')[0].split('#')[0]);
+  // A Java server removes ;jsessionid= from the path, so do the same
+  const pathOnly = decodeURIComponent(
+    urlPath.split('?')[0].split('#')[0].split(';')[0]
+  );
   const safe = normalize(pathOnly).replace(/^(\.\.[\\/])+/, '');
   const candidate = join(root, safe);
   if (!candidate.startsWith(root)) return null;
