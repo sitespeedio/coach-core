@@ -93,7 +93,7 @@ for (const browser of BROWSERS) {
     async (t) => {
       t.timeout(60_000);
       const result = await runners.get(browser).run('domSize.js');
-      t.is(result.score, 25);
+      t.is(result.score, 50);
       t.true(result.advice.includes('1506 DOM elements'));
       t.true(result.advice.includes('42 levels down'));
     }
@@ -107,6 +107,18 @@ for (const browser of BROWSERS) {
         .get(browser)
         .run('spof.js', 'spofSubdomain.html');
       t.deepEqual(result.offending, ['http://www.google.com/css/main.css']);
+    }
+  );
+
+  test.serial(
+    `Performance advice HTTP/1 / browser: ${browser} / A DOM with 1030 elements should not give advice`,
+    async (t) => {
+      t.timeout(60_000);
+      const result = await runners
+        .get(browser)
+        .run('domSize.js', 'domSizeMedium.html');
+      t.is(result.score, 100);
+      t.is(result.advice, '');
     }
   );
 

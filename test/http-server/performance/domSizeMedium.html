@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>DOM size medium</title>
+</head>
+<body>
+  <script>
+    // 1030 elements: more than the old limit of 800, less than 1400
+    for (let i = 0; i < 1024; i++) {
+      document.body.appendChild(document.createElement('p'));
+    }
+  </script>
+</body>
+</html>
